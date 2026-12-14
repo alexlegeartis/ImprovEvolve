@@ -1,0 +1,89 @@
+{
+  "tolerance": 5e-05,
+  "rows": [
+    {
+      "n": 11,
+      "valid": true,
+      "L": 3.924501058983349,
+      "claimed": 3.9245,
+      "verdict": "VALID (diff +0.000001)"
+    },
+    {
+      "n": 12,
+      "valid": true,
+      "L": 3.9416436612882286,
+      "claimed": 3.9416,
+      "verdict": "VALID (diff +0.000044)"
+    },
+    {
+      "n": 14,
+      "valid": true,
+      "L": 4.268996697306084,
+      "claimed": 4.269,
+      "verdict": "VALID (diff -0.000003)"
+    },
+    {
+      "n": 15,
+      "valid": true,
+      "L": 4.447272935077709,
+      "claimed": 4.4473,
+      "verdict": "VALID (diff -0.000027)"
+    },
+    {
+      "n": 16,
+      "valid": true,
+      "L": 4.527461592305928,
+      "claimed": 4.5275,
+      "verdict": "VALID (diff -0.000038)"
+    },
+    {
+      "n": 17,
+      "valid": true,
+      "L": 4.613600613537115,
+      "claimed": 4.6136,
+      "verdict": "VALID (diff +0.000001)"
+    },
+    {
+      "n": 23,
+      "valid": true,
+      "L": 5.40000225921142,
+      "claimed": 5.4,
+      "verdict": "VALID (diff +0.000002)"
+    },
+    {
+      "n": 25,
+      "valid": true,
+      "L": 5.623902991751855,
+      "claimed": 5.6239,
+      "verdict": "VALID (diff +0.000003)"
+    },
+    {
+      "n": 26,
+      "valid": true,
+      "L": 5.709715843125629,
+      "claimed": 5.7097,
+      "verdict": "VALID (diff +0.000016)"
+    },
+    {
+      "n": 27,
+      "valid": true,
+      "L": 5.714145126162583,
+      "claimed": 5.7142,
+      "verdict": "VALID (diff -0.000055)"
+    },
+    {
+      "n": 28,
+      "valid": true,
+      "L": 5.9089346282561195,
+      "claimed": 5.9089,
+      "verdict": "VALID (diff +0.000035)"
+    },
+    {
+      "n": 31,
+      "valid": true,
+      "L": 6.000028930976596,
+      "claimed": null,
+      "verdict": "no paper claim (extra config)"
+    }
+  ]
+}

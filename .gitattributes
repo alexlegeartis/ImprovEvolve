@@ -1,0 +1,7 @@
+# Preserve byte-level checksums on Windows and Unix.
+* -text
+*.md diff
+*.py diff=python
+*.sh diff
+*.yaml diff
+*.json diff

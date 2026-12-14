@@ -1,0 +1,22 @@
+{
+  "files": {
+    "resubmit/hints/hint_bank.yaml": "13e8fc992ae0fe40f67874327f2bc8f975dc471d05543c9906b700388c86be6f",
+    "resubmit/protocol/catalogue/cohn_snapshot.json": "81e1410805344e4a0a28d77195b426cd700b42701e728dedffb83404b835c77c",
+    "resubmit/protocol/environment.lock.txt": "b51da77829ef989936c253bac9c81725bf3a560ab0529c8de43c08f11c512ec6",
+    "resubmit/protocol/experiment_manifest.yaml": "05b838f9a816e2586de3910619a8d8b33cdeecdd21d47623239acd8dff7de32b",
+    "resubmit/protocol/splits/spherical_all90.csv": "fdb4f0eb2ae4f6cc2cb25fcde313872db08a7566dd3c90bebcbaf0270077d088",
+    "resubmit/protocol/splits/spherical_control18.csv": "212216166c6a3ffe9a09cc21093f7e2dac72358822d2509682f6fa05d4d43c75",
+    "resubmit/protocol/splits/spherical_dev14.csv": "95ff3d1060a5f2094190d024a35ac4f34ea447d67ad13a977c082efabdf8e5b8",
+    "resubmit/protocol/splits/spherical_full9.csv": "88bbf458fbf673b9827b5241463204fc86e75e53cccbac8c1911353f1acf9912",
+    "resubmit/protocol/splits/spherical_test76.csv": "1aa3251fc376714382f227d3e4157f09c4d90733a179c45a9e650233adb82531"
+  },
+  "generated_utc": "2026-07-25T22:30:36.101144+00:00",
+  "git_sha": "61ce3c8bfbc1ce516a8b5a6389465d6673851a04",
+  "protocol_version": "1.0.0",
+  "smoke": true,
+  "smoke_bypassed": [
+    "dirty_git_tree",
+    "manifest_status_DRAFT",
+    "required_placeholders"
+  ]
+}

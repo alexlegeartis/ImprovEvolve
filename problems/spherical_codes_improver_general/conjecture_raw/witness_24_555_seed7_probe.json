@@ -1,0 +1,13 @@
+{
+  "case": [
+    24,
+    555
+  ],
+  "seed": 7,
+  "protocol": "P* (R<=100000, M=10, sigma 1->1e-6, fresh=5, dry=0), wall 1800s, independent probe",
+  "mu": 0.20000822322065287,
+  "conjectured_root_of": "39x^2+72x-16",
+  "conjectured_value": 0.20045652821572535,
+  "verified": "50-digit mpmath recompute; max |norm^2-1| < 1e-15; produced outside main campaign",
+  "produced_utc": "2026-07-12"
+}

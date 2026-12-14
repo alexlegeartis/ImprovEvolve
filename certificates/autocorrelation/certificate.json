@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "source_name": "best_f_962584",
+    "source_sha256": "27735849f2b1d176f56fd0d66d9ef613beedff88952d0f1f9287e36c202e5879",
+    "source_reported_fitness": 0.9625839725411991,
+    "source_intervals": 1600000,
+    "quantization_bits": 25,
+    "quantization": "nearest integer to 2^bits * f / max(f)"
+  },
+  "intervals": 1600000,
+  "weights_sha256": "08c42ed4d6223559127bebbaf5e3dd029a0ac7033be83fa19e713e18210f6237",
+  "gzip_sha256": "1e4d7b7d8b3046d728562c1700f516eeba78cb18bddb750d2b85d3cfce8306a3",
+  "cpp_lf_sha256": "d7dbb3e7e5fcfdee661e4a1cb6bc86c206a2c6db78e5413724b7de880e83bf6d",
+  "primes": [
+    2013265921,
+    1811939329
+  ],
+  "primitive_roots": [
+    31,
+    13
+  ],
+  "coefficient_upper_bound": "1684737307174764544",
+  "crt_modulus_product": "3647915701995307009",
+  "sum_weights": "50209084367",
+  "convolution": {
+    "sum": "2520952152972523790689",
+    "squares": "4974428200141589116220577787660306905",
+    "adjacent": "4974262674779657111880111409286736600",
+    "maximum": "2049911584040554",
+    "first": "0",
+    "last": "0",
+    "count": "3199999"
+  },
+  "exact_numerator": "14923119075062835344321266984607350410",
+  "exact_denominator": "15503187063571053737581860513550805118",
+  "decimal_display": "0.96258395218159718987141315215067747148225042251671",
+  "decimal_enclosure": {
+    "lower_numerator": "96258395218159",
+    "upper_numerator": "96258395218160",
+    "denominator": "100000000000000"
+  },
+  "certified_statement": "C(f) > 0.96258 for the saved nonnegative step function"
+}

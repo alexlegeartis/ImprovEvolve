@@ -1,0 +1,109 @@
+# Expert-hint bank template
+# Freeze and hash this file before production adaptation.
+# Hints are hypotheses, not mandatory patches.
+
+schema_version: "1.0"
+
+prompt_wrapper: |
+  EXPERT HYPOTHESIS [{hint_id}]
+  This hypothesis may be incomplete or wrong. Treat it as an optional direction,
+  not as a required patch. Propose the smallest code mutation that tests one
+  aspect of it. Preserve unrelated logic. The validator, not the wording of the
+  hint, determines whether the mutation survives.
+
+hints:
+  - id: "HEX-GENERIC-01"
+    task: "hex"
+    source_category: "generic"
+    specificity: "domain_independent"
+    retrospective: false
+    allowed_use: "human_guided_primary"
+    frozen_date: "2026-07-16"
+    text: |
+      Re-examine whether the local optimization method, continuation schedule,
+      variable parameterization, and stopping criteria are well matched to a
+      tightly constrained nonsmooth geometry problem. Prefer small, testable
+      changes and retain only independently validated improvements.
+
+  - id: "HEX-TASK-01"
+    task: "hex"
+    source_category: "retrospective_task"
+    specificity: "task_diagnosis_without_exact_patch"
+    retrospective: true
+    allowed_use: "human_guided_primary_with_hindsight_disclosure"
+    frozen_date: "2026-07-16"
+    text: |
+      The local refinement may be mismatched to tightly constrained packing
+      geometry. Explore minimal changes involving a more constraint-aware local
+      optimizer, a gentler early penalty continuation, less restrictive
+      optimization bounds, and a more thorough final convergence phase. Test
+      these ideas separately or in small combinations, and preserve all geometry
+      and validation logic.
+
+  - id: "HEX-ORACLE-01"
+    task: "hex"
+    source_category: "oracle"
+    specificity: "known_successful_patch_details"
+    retrospective: true
+    allowed_use: "upper_bound_only"
+    frozen_date: "2026-07-16"
+    text: |
+      Test replacing L-BFGS-B with SLSQP, adding a softer initial penalty stage,
+      relaxing the center and angle bounds, and increasing the final iteration
+      budget and convergence precision. Treat each element as separable and
+      retain only validated changes.
+
+  - id: "ACI-GENERIC-01"
+    task: "aci"
+    source_category: "generic"
+    specificity: "domain_independent"
+    retrospective: false
+    allowed_use: "human_guided_primary"
+    frozen_date: "2026-07-16"
+    text: |
+      When refining a strong incumbent represented on a fine discretization,
+      preserve incumbent information during resolution changes and allocate
+      optimization effort where discretization error and local convergence are
+      limiting. Test minimal multiscale and numerical-stability changes.
+
+  - id: "ACI-TASK-01"
+    task: "aci"
+    source_category: "retrospective_task"
+    specificity: "task_diagnosis_without_exact_patch"
+    retrospective: true
+    allowed_use: "human_guided_primary_with_hindsight_disclosure"
+    frozen_date: "2026-07-16"
+    text: |
+      Warm-start refinement should preserve the structure and resolution of a
+      strong input function. Explore a multigrid schedule that begins at or above
+      the input resolution, avoids erasing very small nonnegative entries, and
+      allocates sufficient optimization effort at fine resolutions. Preserve the
+      incumbent whenever a change is not validated.
+
+  - id: "ACI-ORACLE-01"
+    task: "aci"
+    source_category: "oracle"
+    specificity: "known_successful_patch_details"
+    retrospective: true
+    allowed_use: "upper_bound_only"
+    frozen_date: "2026-07-16"
+    text: |
+      Begin refinement at max(input length, 100000), progressively scale through
+      increasingly fine grids up to approximately 1.6 million entries, remove the
+      positive lower clipping that erases tiny incumbent values, and increase the
+      L-BFGS iteration budget at each fine stage. Validate every mutation under
+      the same high-resolution budget.
+
+  - id: "SPHERE-RETRO-NEG-01"
+    task: "spherical"
+    source_category: "retrospective_task"
+    specificity: "negative_control"
+    retrospective: true
+    allowed_use: "supplementary_negative_control"
+    frozen_date: "2026-07-16"
+    text: |
+      Consider upper-triangular LogSumExp and s-energy formulations, a wider
+      soft-to-sharp continuation, concurrent tangent-space active-set repulsion,
+      and a hemispheric twist perturbation. Treat these as fallible hypotheses;
+      objective feedback should reject implementations that degrade the
+      catalogue incumbent.

@@ -1,0 +1,47 @@
+name: Verify ImprovEvolve
+
+on:
+  push:
+    branches: [main]
+    tags: ['aaai-*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Check release file list
+        run: python tools/manifest.py --check
+      - name: Install CPU dependencies
+        run: >-
+          python -m pip install --only-binary=:all:
+          -r requirements-demo.txt -r requirements-plot.txt
+      - run: python -m pip check
+      - name: Verify the paper results and exact certificates
+        run: python verify.py --full
+      - name: Run a short optimization
+        run: python demo.py
+      - name: Regenerate Figure 3
+        run: python plot_figure3.py
+      - name: Check for changes to tracked inputs
+        run: git diff --exit-code

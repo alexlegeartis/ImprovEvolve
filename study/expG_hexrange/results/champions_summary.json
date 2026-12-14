@@ -1,0 +1,116 @@
+[
+  {
+    "run": "basic_s101",
+    "champion_id": "0f59f0c8-3980-46ea-8a3d-662cd92b5781",
+    "iteration": 167,
+    "created_at": "2026-07-17T22:56:01.965443Z",
+    "fitness": -1.1453675450628686,
+    "n_valid": 5.0,
+    "per_n_L": {
+      "11": 3.9399509658862906,
+      "12": 3.941666667675352,
+      "15": 4.477129336929478,
+      "17": 4.614012324354286,
+      "23": 5.400031811853491
+    },
+    "seed_pool_best": -1.1579649956051117,
+    "n_programs": 505,
+    "code_path": "study/expG_hexrange/champions/basic_s101/top_1_0f59f0c8.py",
+    "improvement_over_seed": 0.012597450542243038
+  },
+  {
+    "run": "basic_s202",
+    "champion_id": "26aa9788-6c98-4d24-871f-22385b012b08",
+    "iteration": 35,
+    "created_at": "2026-07-17T22:08:49.272807Z",
+    "fitness": -1.1457948349471314,
+    "n_valid": 5.0,
+    "per_n_L": {
+      "11": 3.938253819698912,
+      "12": 3.941829935213331,
+      "15": 4.48187822934505,
+      "17": 4.6191681691027116,
+      "23": 5.4006283758579405
+    },
+    "seed_pool_best": -1.1575584515013246,
+    "n_programs": 505,
+    "code_path": "study/expG_hexrange/champions/basic_s202/top_1_26aa9788.py",
+    "improvement_over_seed": 0.011763616554193224
+  },
+  {
+    "run": "basic_s303",
+    "champion_id": "6ab4fbc2-6f37-4709-8923-cf7c66595507",
+    "iteration": 282,
+    "created_at": "2026-07-17T23:34:48.764517Z",
+    "fitness": -1.1479788855042645,
+    "n_valid": 5.0,
+    "per_n_L": {
+      "11": 3.9375458046456098,
+      "12": 3.9432878174326405,
+      "15": 4.464096529939026,
+      "17": 4.621178957677158,
+      "23": 5.471685334957007
+    },
+    "seed_pool_best": -1.1587998303994085,
+    "n_programs": 505,
+    "code_path": "study/expG_hexrange/champions/basic_s303/top_1_6ab4fbc2.py",
+    "improvement_over_seed": 0.010820944895143958
+  },
+  {
+    "run": "improve_s101",
+    "champion_id": "95647ecd-c985-4e08-be73-4cb910234621",
+    "iteration": 12,
+    "created_at": "2026-07-17T22:01:32.045705Z",
+    "fitness": -1.1440752887280872,
+    "n_valid": 5.0,
+    "per_n_L": {
+      "11": 3.937343844266731,
+      "12": 3.941930940594552,
+      "15": 4.4497377282586195,
+      "17": 4.619062794852701,
+      "23": 5.400492547285816
+    },
+    "seed_pool_best": -1.1478009510232527,
+    "n_programs": 505,
+    "code_path": "study/expG_hexrange/champions/improve_s101/top_1_95647ecd.py",
+    "improvement_over_seed": 0.003725662295165577
+  },
+  {
+    "run": "improve_s202",
+    "champion_id": "06be160e-5f68-495d-bf2f-2cda94769037",
+    "iteration": 427,
+    "created_at": "2026-07-18T00:41:46.673938Z",
+    "fitness": -1.143658244502967,
+    "n_valid": 5.0,
+    "per_n_L": {
+      "11": 3.9318914134880374,
+      "12": 3.941834290933202,
+      "15": 4.44822725517925,
+      "17": 4.619056484327015,
+      "23": 5.400387911656569
+    },
+    "seed_pool_best": -1.1481911149807247,
+    "n_programs": 505,
+    "code_path": "study/expG_hexrange/champions/improve_s202/top_1_06be160e.py",
+    "improvement_over_seed": 0.004532870477757633
+  },
+  {
+    "run": "improve_s303",
+    "champion_id": "18610dbd-d265-4f89-991c-6bdc6d8499fc",
+    "iteration": 256,
+    "created_at": "2026-07-17T23:18:30.031263Z",
+    "fitness": -1.1451845356502586,
+    "n_valid": 5.0,
+    "per_n_L": {
+      "11": 3.943344246151876,
+      "12": 3.9432837824710645,
+      "15": 4.4594016759157125,
+      "17": 4.620804337567451,
+      "23": 5.402549512292901
+    },
+    "seed_pool_best": -1.1478009510232527,
+    "n_programs": 505,
+    "code_path": "study/expG_hexrange/champions/improve_s303/top_1_18610dbd.py",
+    "improvement_over_seed": 0.002616415372994174
+  }
+]

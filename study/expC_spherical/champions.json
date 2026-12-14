@@ -1,0 +1,193 @@
+[
+  {
+    "arm": "basic",
+    "replica": 1,
+    "file": "basic_r1.py",
+    "program_id": "44e83eea-65cd-4d5a-a83e-58ced7c6a13a",
+    "fitness_dev14": 0.05151316517423702,
+    "iteration": 447,
+    "created_at": "2026-07-15T18:52:43.485256Z",
+    "code_sha256": "a0adc69974c886c310532a9fbc498ce385b5475bd230094aabac2113f0adbe2d",
+    "source_store": "outputs/expA_v2/basic_r1/storage/spherical_basic"
+  },
+  {
+    "arm": "basic",
+    "replica": 2,
+    "file": "basic_r2.py",
+    "program_id": "527cb771-6d40-4d8a-b3b1-ee9de73cd1db",
+    "fitness_dev14": 0.06834267124846592,
+    "iteration": 465,
+    "created_at": "2026-07-15T20:03:35.644735Z",
+    "code_sha256": "8799eeb93c5e5955ccb79285232e43eafad5f682237f4c4e8f167d49ab637138",
+    "source_store": "outputs/expA_v2/basic_r2/storage/spherical_basic"
+  },
+  {
+    "arm": "basic",
+    "replica": 3,
+    "file": "basic_r3.py",
+    "program_id": "c1492c3c-2d2f-4bf1-bac9-2889b6ed7bfc",
+    "fitness_dev14": 0.06883163819630947,
+    "iteration": 337,
+    "created_at": "2026-07-15T22:31:56.358139Z",
+    "code_sha256": "cb334017c5bb49b16a43648790c5d5fa54c2cfcfb34260137031a9793bbf3748",
+    "source_store": "outputs/expA_v2/basic_r3/storage/spherical_basic"
+  },
+  {
+    "arm": "basic",
+    "replica": 4,
+    "file": "basic_r4.py",
+    "program_id": "548826e9-de8a-41ae-a15f-9f0503f53780",
+    "fitness_dev14": 0.01586976837502946,
+    "iteration": 343,
+    "created_at": "2026-07-15T23:40:49.767084Z",
+    "code_sha256": "4de0095b9471a2c4540f87c1391b83d18f6654fa939c77aa72ad2874c493e8b6",
+    "source_store": "outputs/expA_v2/basic_r4/storage/spherical_basic"
+  },
+  {
+    "arm": "basic",
+    "replica": 5,
+    "file": "basic_r5.py",
+    "program_id": "d836aadd-9792-44e7-816e-85e182f5cb6d",
+    "fitness_dev14": 8.185434132941884e-05,
+    "iteration": 52,
+    "created_at": "2026-07-16T01:52:48.142653Z",
+    "code_sha256": "a223f3eb048c54794729fa8c1fb217805a853e2b84971c3af783900a9b3176db",
+    "source_store": "outputs/expA_v2/basic_r5/storage/spherical_basic"
+  },
+  {
+    "arm": "improve",
+    "replica": 1,
+    "file": "improve_r1.py",
+    "program_id": "5603b4a5-193d-48fe-9b03-80e33903cff7",
+    "fitness_dev14": 0.11123992889802056,
+    "iteration": 303,
+    "created_at": "2026-07-15T19:43:39.859349Z",
+    "code_sha256": "68c036bb03ee0feb6e041f2460c2d974487e774e96fbdc5e93987d4d21a1f2b8",
+    "source_store": "outputs/expA_v2/improve_r1/storage/spherical_improve"
+  },
+  {
+    "arm": "improve",
+    "replica": 2,
+    "file": "improve_r2.py",
+    "program_id": "3c42d17d-6aa0-42e4-b4c3-dfed76ffc00a",
+    "fitness_dev14": 0.1844091301795525,
+    "iteration": 471,
+    "created_at": "2026-07-15T21:42:01.050855Z",
+    "code_sha256": "8137bfda74133e9ae4e382943bcb9e80be5c27b72707d3bac02fa234ec471f18",
+    "source_store": "outputs/expA_v2/improve_r2/storage/spherical_improve"
+  },
+  {
+    "arm": "improve",
+    "replica": 3,
+    "file": "improve_r3.py",
+    "program_id": "400bd169-ac8b-43f6-a81b-d872070828d7",
+    "fitness_dev14": 0.11658632323883308,
+    "iteration": 477,
+    "created_at": "2026-07-16T00:29:20.382529Z",
+    "code_sha256": "29dc97942271b0ff88de45fe25f1eaa5a0a6445f4bfe1fdd887e7e8f29ea9186",
+    "source_store": "outputs/expA_v2/improve_r3/storage/spherical_improve"
+  },
+  {
+    "arm": "improve",
+    "replica": 4,
+    "file": "improve_r4.py",
+    "program_id": "66205349-a105-45a3-b181-5b0518676f31",
+    "fitness_dev14": 0.021584244967625444,
+    "iteration": 418,
+    "created_at": "2026-07-16T01:33:56.335410Z",
+    "code_sha256": "d854ea1a13f7424eddd6668ef3f659f1b739ba6335bc2631781bee779b4ac8cb",
+    "source_store": "outputs/expA_v2/improve_r4/storage/spherical_improve"
+  },
+  {
+    "arm": "improve",
+    "replica": 5,
+    "file": "improve_r5.py",
+    "program_id": "bd1c6116-05b4-48ad-86a2-e601ff0df6bd",
+    "fitness_dev14": 0.16789227169176837,
+    "iteration": 398,
+    "created_at": "2026-07-16T04:03:07.124375Z",
+    "code_sha256": "23f13932b46cfb594f860a379ea3be1820cccbf2a15d016f838638159632f9a9",
+    "source_store": "outputs/expA_v2/improve_r5/storage/spherical_improve"
+  },
+  {
+    "arm": "mixed",
+    "replica": 1,
+    "file": "mixed_r1.py",
+    "program_id": "af68ff51-a343-43be-913a-e1f8223f3cda",
+    "fitness_dev14": 0.015803000789336805,
+    "iteration": 421,
+    "created_at": "2026-07-15T18:48:37.738898Z",
+    "code_sha256": "35af634bb4eeb2d24bb4b184c57c0a92b112ebd75927e09f0adb766275115315",
+    "source_store": "outputs/expA_v2/mixed_r1/storage/spherical_mixed"
+  },
+  {
+    "arm": "mixed",
+    "replica": 2,
+    "file": "mixed_r2.py",
+    "program_id": "62c1023c-da44-4b24-953a-442d851fe6ee",
+    "fitness_dev14": 0.020856167790891257,
+    "iteration": 484,
+    "created_at": "2026-07-15T21:27:46.642660Z",
+    "code_sha256": "155a461eff59be901ff774e115612afe0d77c8af92467b40f3494bd6b7d4e281",
+    "source_store": "outputs/expA_v2/mixed_r2/storage/spherical_mixed"
+  },
+  {
+    "arm": "mixed",
+    "replica": 3,
+    "file": "mixed_r3.py",
+    "program_id": "cb167e8d-f291-4ef0-9094-929ad8de87fc",
+    "fitness_dev14": 0.0001666995755705283,
+    "iteration": 233,
+    "created_at": "2026-07-15T22:20:22.074664Z",
+    "code_sha256": "2c341f8077a8689c7f74adee572c26dff6357f605a9a22577a9d7c6e9bbe78ba",
+    "source_store": "outputs/expA_v2/mixed_r3/storage/spherical_mixed"
+  },
+  {
+    "arm": "mixed",
+    "replica": 4,
+    "file": "mixed_r4.py",
+    "program_id": "5b2396d1-942e-48e0-aab0-be4835c62d40",
+    "fitness_dev14": 0.020166643287867946,
+    "iteration": 306,
+    "created_at": "2026-07-16T01:14:22.630599Z",
+    "code_sha256": "f944eec266bed0b1e75d5e8161e41b97d5fc3edfbb8d4f9c86c945c9da92a8c6",
+    "source_store": "outputs/expA_v2/mixed_r4/storage/spherical_mixed"
+  },
+  {
+    "arm": "mixed",
+    "replica": 5,
+    "file": "mixed_r5.py",
+    "program_id": "34cdca86-f0c9-4ac7-b655-7301edfe7aec",
+    "fitness_dev14": 0.08598850139640621,
+    "iteration": 490,
+    "created_at": "2026-07-16T02:53:29.812408Z",
+    "code_sha256": "09f82b37c9e36d4a60946702054f63057167a7cbab9a714b08b579869a863e79",
+    "source_store": "outputs/expA_v2/mixed_r5/storage/spherical_mixed"
+  },
+  {
+    "name": "v1_improve_r1",
+    "role": "v1 strong-seed champion",
+    "arm": "improve",
+    "replica": 1,
+    "file": "v1_improve_r1.py",
+    "program_id": "02928607-f225-4c96-8a15-7985a9d86cb4",
+    "fitness_dev14": 0.3710092581597647,
+    "iteration": 152,
+    "created_at": "2026-07-14T21:22:52.999494Z",
+    "code_sha256": "e239b8240cf70506800942f9c5ae2f22205856688227b82c3a41d9dc7ffa2009",
+    "source_store": "outputs/2026-07-14/23-54-43/storage/spherical_improve"
+  },
+  {
+    "name": "v1_improve_r1_seed",
+    "role": "v1 best seed (GPT-5-Pro pool)",
+    "arm": "improve",
+    "replica": 1,
+    "file": "v1_improve_r1_seed.py",
+    "program_id": "d1af33a7-bad8-46ec-ac5a-1b21d5398dec",
+    "fitness_dev14": 0.15062692375443182,
+    "iteration": 4,
+    "created_at": "2026-07-14T20:54:45.190670Z",
+    "code_sha256": "2bf38deab9f656ac4b50abb83073b43b70520d2ad129ba3b09f8e6650a97dfee",
+    "source_store": "outputs/2026-07-14/23-54-43/storage/spherical_improve"
+  }
+]

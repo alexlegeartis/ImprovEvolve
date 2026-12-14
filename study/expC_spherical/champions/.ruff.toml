@@ -1,0 +1,3 @@
+# Frozen evolved artifacts, extracted verbatim and sha256-pinned in champions.json —
+# lint-fixing them would change the bytes the manifest attests to.
+exclude = ["*.py"]

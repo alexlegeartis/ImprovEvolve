@@ -1,0 +1,299 @@
+{
+  "name": "champion",
+  "eval_set": "panel",
+  "restarts": 100000,
+  "b_steps": 10,
+  "wall": 3540.0,
+  "fitness": 0.47973349079906574,
+  "improved": 11,
+  "valid": 14,
+  "mean_chain_sigma_pct": 0.05761913392969056,
+  "elapsed_min": 59.73326280775169,
+  "results": [
+    {
+      "name": "champion",
+      "d": 8,
+      "n": 669,
+      "mu_cohn": 0.670139245729705,
+      "mu_best": 0.6692519621339622,
+      "gain": 0.0013240287020895173,
+      "gain_pct": 0.13240287020895172,
+      "improved": true,
+      "produced_valid": true,
+      "n_improve": 13,
+      "n_accept": 2,
+      "n_restarts": 2,
+      "chain_bests": [
+        0.6692519621339622,
+        0.6692519621339622
+      ],
+      "secs": 3540.009989088401,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 9,
+      "n": 521,
+      "mu_cohn": 0.5948560335538969,
+      "mu_best": 0.5923893833609057,
+      "gain": 0.004146633897708802,
+      "gain_pct": 0.4146633897708802,
+      "improved": true,
+      "produced_valid": true,
+      "n_improve": 15,
+      "n_accept": 5,
+      "n_restarts": 2,
+      "chain_bests": [
+        0.5940323887432029,
+        0.5923893833609057
+      ],
+      "secs": 3540.001970300451,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 9,
+      "n": 625,
+      "mu_cohn": 0.6168737707961512,
+      "mu_best": 0.6151253686296159,
+      "gain": 0.002834294874101798,
+      "gain_pct": 0.2834294874101798,
+      "improved": true,
+      "produced_valid": true,
+      "n_improve": 14,
+      "n_accept": 3,
+      "n_restarts": 2,
+      "chain_bests": [
+        0.6151253686296159,
+        0.6151253686296159
+      ],
+      "secs": 3540.020745890215,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 10,
+      "n": 785,
+      "mu_cohn": 0.5755363137521236,
+      "mu_best": 0.5746107205321526,
+      "gain": 0.0016082273139929619,
+      "gain_pct": 0.16082273139929618,
+      "improved": true,
+      "produced_valid": true,
+      "n_improve": 9,
+      "n_accept": 2,
+      "n_restarts": 1,
+      "chain_bests": [
+        0.5746107205321526
+      ],
+      "secs": 3540.017709195614,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 11,
+      "n": 613,
+      "mu_cohn": 0.5132450875711739,
+      "mu_best": 0.5132450875711739,
+      "gain": 0.0,
+      "gain_pct": 0.0,
+      "improved": false,
+      "produced_valid": true,
+      "n_improve": 14,
+      "n_accept": 0,
+      "n_restarts": 2,
+      "chain_bests": [
+        0.5132450875711739,
+        0.5132450875711739
+      ],
+      "secs": 3540.016307419166,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 11,
+      "n": 692,
+      "mu_cohn": 0.5428189421102151,
+      "mu_best": 0.5419334072527834,
+      "gain": 0.0016313632202833142,
+      "gain_pct": 0.16313632202833142,
+      "improved": true,
+      "produced_valid": true,
+      "n_improve": 12,
+      "n_accept": 5,
+      "n_restarts": 2,
+      "chain_bests": [
+        0.5419334072527834,
+        0.5419334072527834
+      ],
+      "secs": 3540.0009724907577,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 12,
+      "n": 343,
+      "mu_cohn": 0.4329845688443721,
+      "mu_best": 0.4308054798056803,
+      "gain": 0.0050327175504377535,
+      "gain_pct": 0.5032717550437753,
+      "improved": true,
+      "produced_valid": true,
+      "n_improve": 27,
+      "n_accept": 7,
+      "n_restarts": 3,
+      "chain_bests": [
+        0.4308197509591355,
+        0.4308054798056803,
+        0.4308054798056803
+      ],
+      "secs": 3540.0514317322522,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 13,
+      "n": 244,
+      "mu_cohn": 0.37319206056793913,
+      "mu_best": 0.36842555921247755,
+      "gain": 0.012772247480848665,
+      "gain_pct": 1.2772247480848664,
+      "improved": true,
+      "produced_valid": true,
+      "n_improve": 58,
+      "n_accept": 4,
+      "n_restarts": 6,
+      "chain_bests": [
+        0.36842565466433214,
+        0.36842555921247755,
+        0.36842555921247755,
+        0.36842555921247755,
+        0.3765582506638089,
+        0.36842555921247755
+      ],
+      "secs": 3540.0007443465292,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 13,
+      "n": 818,
+      "mu_cohn": 0.4904437870110412,
+      "mu_best": 0.48949959419530187,
+      "gain": 0.0019251805013039416,
+      "gain_pct": 0.19251805013039416,
+      "improved": true,
+      "produced_valid": true,
+      "n_improve": 8,
+      "n_accept": 3,
+      "n_restarts": 1,
+      "chain_bests": [
+        0.48949959419530187
+      ],
+      "secs": 3540.052360093221,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 14,
+      "n": 692,
+      "mu_cohn": 0.4540245415749371,
+      "mu_best": 0.4540245415749371,
+      "gain": 0.0,
+      "gain_pct": 0.0,
+      "improved": false,
+      "produced_valid": true,
+      "n_improve": 11,
+      "n_accept": 0,
+      "n_restarts": 2,
+      "chain_bests": [
+        0.4540245415749371,
+        0.4540245415749371
+      ],
+      "secs": 3540.0689274724573,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 15,
+      "n": 380,
+      "mu_cohn": 0.36053621819249737,
+      "mu_best": 0.3582981750737942,
+      "gain": 0.00620754034067181,
+      "gain_pct": 0.620754034067181,
+      "improved": true,
+      "produced_valid": true,
+      "n_improve": 21,
+      "n_accept": 4,
+      "n_restarts": 3,
+      "chain_bests": [
+        0.3584370101736576,
+        0.3582981750737942,
+        0.3582981750737942
+      ],
+      "secs": 3540.0027696546167,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 15,
+      "n": 527,
+      "mu_cohn": 0.3976299264789026,
+      "mu_best": 0.3976299264789026,
+      "gain": 0.0,
+      "gain_pct": 0.0,
+      "improved": false,
+      "produced_valid": true,
+      "n_improve": 14,
+      "n_accept": 0,
+      "n_restarts": 2,
+      "chain_bests": [
+        0.3976299264789026,
+        0.3976299264789026
+      ],
+      "secs": 3540.0556494202465,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 16,
+      "n": 296,
+      "mu_cohn": 0.3060581636010358,
+      "mu_best": 0.29865187277538185,
+      "gain": 0.024198965119938742,
+      "gain_pct": 2.4198965119938745,
+      "improved": true,
+      "produced_valid": true,
+      "n_improve": 33,
+      "n_accept": 4,
+      "n_restarts": 4,
+      "chain_bests": [
+        0.2986519516364366,
+        0.29865187277538185,
+        0.29865187277538185,
+        0.29865187277538185
+      ],
+      "secs": 3540.0081889107823,
+      "error": null
+    },
+    {
+      "name": "champion",
+      "d": 16,
+      "n": 807,
+      "mu_cohn": 0.411522207547598,
+      "mu_best": 0.40926645280128693,
+      "gain": 0.005481489710491892,
+      "gain_pct": 0.5481489710491891,
+      "improved": true,
+      "produced_valid": true,
+      "n_improve": 9,
+      "n_accept": 8,
+      "n_restarts": 1,
+      "chain_bests": [
+        0.40926645280128693
+      ],
+      "secs": 3540.0065944977105,
+      "error": null
+    }
+  ]
+}

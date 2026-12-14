@@ -1,0 +1,40 @@
+[
+  {
+    "arm": "improve",
+    "seed_file": "gemini1.py",
+    "seconds_per_n": 30.0,
+    "wall_s": 163.2,
+    "metrics": {
+      "fitness_11": -3.9425241179757613,
+      "fitness_12": -4.002743794037096,
+      "fitness_15": -4.641184133170773,
+      "fitness_17": -4.6564063134599465,
+      "fitness_23": -5.510721097775869,
+      "fitness": -1.1641932276046016,
+      "is_valid": 1,
+      "n_valid": 5,
+      "proposals": 114,
+      "accepted": 18,
+      "valid_rate": 0.956140350877193
+    }
+  },
+  {
+    "arm": "basic",
+    "seed_file": "gemini1_direct.py",
+    "seconds_per_n": 30.0,
+    "wall_s": 113.1,
+    "metrics": {
+      "fitness_11": -3.9880631467328467,
+      "fitness_12": -4.003121455154293,
+      "fitness_15": -4.651448669328016,
+      "fitness_17": -4.6564063134599465,
+      "fitness_23": -5.703891957533063,
+      "fitness": -1.1755469787325805,
+      "is_valid": 1,
+      "n_valid": 5,
+      "proposals": 5,
+      "accepted": 5,
+      "valid_rate": 1.0
+    }
+  }
+]

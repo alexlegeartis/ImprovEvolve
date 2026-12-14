@@ -1,0 +1,40 @@
+[
+  {
+    "arm": "improve",
+    "seed_file": "gemini1.py",
+    "seconds_per_n": 6.0,
+    "wall_s": 44.0,
+    "metrics": {
+      "fitness_11": -4.0030290877137125,
+      "fitness_12": -4.004224057162845,
+      "fitness_15": -4.6462598164717,
+      "fitness_17": -4.6564063134599465,
+      "fitness_23": -5.842013738230361,
+      "fitness": -1.1820052429116388,
+      "is_valid": 1,
+      "n_valid": 5,
+      "proposals": 20,
+      "accepted": 8,
+      "valid_rate": 0.75
+    }
+  },
+  {
+    "arm": "basic",
+    "seed_file": "gemini1_direct.py",
+    "seconds_per_n": 6.0,
+    "wall_s": 11.1,
+    "metrics": {
+      "fitness_11": -1000.0,
+      "fitness_12": -1000.0,
+      "fitness_15": -1000.0,
+      "fitness_17": -1000.0,
+      "fitness_23": -1000.0,
+      "fitness": -1000.0,
+      "is_valid": 0,
+      "n_valid": 0,
+      "proposals": 0,
+      "accepted": 0,
+      "valid_rate": 0.0
+    }
+  }
+]

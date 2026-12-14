@@ -1,0 +1,3 @@
+{"program": "p0_control", "n": 16, "seconds": 1200.0, "started_at": "2026-07-17T12:16:10+00:00", "duration_s": 1209.5, "fitness": -4.54380936432115, "is_valid": 1, "proposals": 5278, "accepted": 81, "valid_rate": 0.9996210685865858}
+{"program": "p0_control", "n": 15, "seconds": 1200.0, "started_at": "2026-07-17T12:16:10+00:00", "duration_s": 1209.5, "fitness": -4.457508076864276, "is_valid": 1, "proposals": 5919, "accepted": 58, "valid_rate": 0.9989863152559554}
+{"program": "p0_control", "n": 17, "seconds": 1200.0, "started_at": "2026-07-17T12:36:20+00:00", "duration_s": 1202.7, "fitness": -4.6189219762490135, "is_valid": 1, "proposals": 4390, "accepted": 19, "valid_rate": 0.9988610478359908}

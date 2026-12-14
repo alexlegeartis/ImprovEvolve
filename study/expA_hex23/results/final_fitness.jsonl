@@ -1,0 +1,15 @@
+{"arm": "basic", "seed": 101, "run": "basic_s101", "fitness": -5.484827563079711}
+{"arm": "basic", "seed": 202, "run": "basic_s202", "fitness": -5.399999999986866}
+{"arm": "basic", "seed": 303, "run": "basic_s303", "fitness": -5.712591851807963}
+{"arm": "basic", "seed": 404, "run": "basic_s404", "fitness": -5.514163553148153}
+{"arm": "basic", "seed": 505, "run": "basic_s505", "fitness": -5.800545547670155}
+{"arm": "improve", "seed": 101, "run": "improve_s101", "fitness": -5.745097686137733}
+{"arm": "improve", "seed": 202, "run": "improve_s202", "fitness": -5.771141334962241}
+{"arm": "improve", "seed": 303, "run": "improve_s303", "fitness": -5.484827557256274}
+{"arm": "improve", "seed": 404, "run": "improve_s404", "fitness": -5.484827557321354}
+{"arm": "improve", "seed": 505, "run": "improve_s505", "fitness": -5.592301331845315}
+{"arm": "mixed", "seed": 101, "run": "mixed_s101", "fitness": -5.3999999945118295}
+{"arm": "mixed", "seed": 202, "run": "mixed_s202", "fitness": -5.699131383516466}
+{"arm": "mixed", "seed": 303, "run": "mixed_s303", "fitness": -5.566100724682785}
+{"arm": "mixed", "seed": 404, "run": "mixed_s404", "fitness": -5.500000000000001}
+{"arm": "mixed", "seed": 505, "run": "mixed_s505", "fitness": -5.580583888535582}

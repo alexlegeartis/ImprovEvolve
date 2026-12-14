@@ -1,0 +1,542 @@
+[
+  {
+    "n": 11,
+    "run": "basic_s202",
+    "arm": "basic",
+    "seed": 82,
+    "L_sweep": 3.9272563392296536,
+    "L_replay": 3.9272563392296536,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 3.938836404919322,
+      "basic": 3.9272563392296536
+    },
+    "expF_deploy_ref": 3.927208775711974,
+    "bars": {
+      "prior": 3.9301,
+      "improv": 3.9245,
+      "plus_e": 3.9245
+    },
+    "flags": {
+      "prior": "BEAT+0.002844",
+      "improv": "miss-0.002756",
+      "plus_e": "miss-0.002756"
+    },
+    "round3_vs_plus_e": "miss"
+  },
+  {
+    "n": 12,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 73,
+    "L_sweep": 3.9416440437137683,
+    "L_replay": 3.9416440437137683,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 3.9418064807390745,
+      "basic": 3.9416440437137683
+    },
+    "expF_deploy_ref": 3.941806104263676,
+    "bars": {
+      "prior": 3.9419,
+      "improv": 3.9416,
+      "plus_e": 3.9416
+    },
+    "flags": {
+      "prior": "BEAT+0.000256",
+      "improv": "tie-0.000044",
+      "plus_e": "tie-0.000044"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 13,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 39,
+    "L_sweep": 4.000001754687289,
+    "L_replay": 4.000001754687289,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 4.0001731994078,
+      "basic": 4.000001754687289
+    },
+    "expF_deploy_ref": 4.000173206656482,
+    "bars": {
+      "prior": 4.0,
+      "improv": 4.0,
+      "plus_e": 4.0
+    },
+    "flags": {
+      "prior": "tie-0.000002",
+      "improv": "tie-0.000002",
+      "plus_e": "tie-0.000002"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 14,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 95,
+    "L_sweep": 4.269083846817185,
+    "L_replay": 4.269083846817185,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 4.270991868611612,
+      "basic": 4.269083846817185
+    },
+    "expF_deploy_ref": 4.269296849166027,
+    "bars": {
+      "prior": 4.2724,
+      "improv": 4.2724,
+      "plus_e": 4.269
+    },
+    "flags": {
+      "prior": "BEAT+0.003316",
+      "improv": "BEAT+0.003316",
+      "plus_e": "miss-0.000084"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 15,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 87,
+    "L_sweep": 4.4473354088421635,
+    "L_replay": 4.4473354088421635,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 4.459976704699589,
+      "basic": 4.4473354088421635
+    },
+    "expF_deploy_ref": 4.447569761159038,
+    "bars": {
+      "prior": 4.4541,
+      "improv": 4.4473,
+      "plus_e": 4.4473
+    },
+    "flags": {
+      "prior": "BEAT+0.006765",
+      "improv": "tie-0.000035",
+      "plus_e": "tie-0.000035"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 16,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 90,
+    "L_sweep": 4.527820640652598,
+    "L_replay": 4.527820640652598,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 4.54126639087757,
+      "basic": 4.527820640652598
+    },
+    "expF_deploy_ref": 4.527757663053463,
+    "bars": {
+      "prior": 4.5363,
+      "improv": 4.5275,
+      "plus_e": 4.5275
+    },
+    "flags": {
+      "prior": "BEAT+0.008479",
+      "improv": "miss-0.000321",
+      "plus_e": "miss-0.000321"
+    },
+    "round3_vs_plus_e": "miss"
+  },
+  {
+    "n": 17,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 65,
+    "L_sweep": 4.613655051444713,
+    "L_replay": 4.613655051444713,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 4.619002906209422,
+      "basic": 4.613655051444713
+    },
+    "expF_deploy_ref": 4.6139487441965565,
+    "bars": {
+      "prior": 4.6188,
+      "improv": 4.6188,
+      "plus_e": 4.6136
+    },
+    "flags": {
+      "prior": "BEAT+0.005145",
+      "improv": "BEAT+0.005145",
+      "plus_e": "miss-0.000055"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 18,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 68,
+    "L_sweep": 4.618804393682467,
+    "L_replay": 4.618804393682467,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 4.61900218060756,
+      "basic": 4.618804393682467
+    },
+    "expF_deploy_ref": 4.6188429265083295,
+    "bars": {
+      "prior": 4.6188,
+      "improv": 4.6188,
+      "plus_e": 4.6188
+    },
+    "flags": {
+      "prior": "tie-0.000004",
+      "improv": "tie-0.000004",
+      "plus_e": "tie-0.000004"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 19,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 17,
+    "L_sweep": 4.618804209583582,
+    "L_replay": 4.618804209583582,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 4.619028875677655,
+      "basic": 4.618804209583582
+    },
+    "expF_deploy_ref": 4.61883263690467,
+    "bars": {
+      "prior": 4.6188,
+      "improv": 4.6188,
+      "plus_e": 4.6188
+    },
+    "flags": {
+      "prior": "tie-0.000004",
+      "improv": "tie-0.000004",
+      "plus_e": "tie-0.000004"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 20,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 53,
+    "L_sweep": 5.000002392913518,
+    "L_replay": 5.000002392913518,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 5.002309375641901,
+      "basic": 5.000002392913518
+    },
+    "expF_deploy_ref": 5.000230972228616,
+    "bars": {
+      "prior": 5.0,
+      "improv": 5.0,
+      "plus_e": 5.0
+    },
+    "flags": {
+      "prior": "tie-0.000002",
+      "improv": "tie-0.000002",
+      "plus_e": "tie-0.000002"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 21,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 76,
+    "L_sweep": 5.000002490912812,
+    "L_replay": 5.000002490912812,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 5.190541281796148,
+      "basic": 5.000002490912812
+    },
+    "expF_deploy_ref": 5.000231131193063,
+    "bars": {
+      "prior": 5.0,
+      "improv": 5.0,
+      "plus_e": 5.0
+    },
+    "flags": {
+      "prior": "tie-0.000002",
+      "improv": "tie-0.000002",
+      "plus_e": "tie-0.000002"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 22,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 1,
+    "L_sweep": 5.285731153351047,
+    "L_replay": 5.285731153351047,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 5.286403668688216,
+      "basic": 5.285731153351047
+    },
+    "expF_deploy_ref": 5.285894870737824,
+    "bars": {
+      "prior": 5.2856,
+      "improv": 5.2857,
+      "plus_e": 5.2856
+    },
+    "flags": {
+      "prior": "miss-0.000131",
+      "improv": "tie-0.000031",
+      "plus_e": "miss-0.000131"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 23,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 93,
+    "L_sweep": 5.400004306286464,
+    "L_replay": 5.400004306286464,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 5.400478436930905,
+      "basic": 5.400004306286464
+    },
+    "expF_deploy_ref": 5.400254246882193,
+    "bars": {
+      "prior": 5.4286,
+      "improv": 5.4848,
+      "plus_e": 5.4
+    },
+    "flags": {
+      "prior": "BEAT+0.028596",
+      "improv": "BEAT+0.084796",
+      "plus_e": "tie-0.000004"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 24,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 92,
+    "L_sweep": 5.484830702400601,
+    "L_replay": 5.484830702400601,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 5.487328904343666,
+      "basic": 5.484830702400601
+    },
+    "expF_deploy_ref": null,
+    "bars": {
+      "prior": 5.4848,
+      "improv": 5.4848,
+      "plus_e": 5.4848
+    },
+    "flags": {
+      "prior": "tie-0.000031",
+      "improv": "tie-0.000031",
+      "plus_e": "tie-0.000031"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 25,
+    "run": "basic_s202",
+    "arm": "basic",
+    "seed": 24,
+    "L_sweep": 5.630774495614456,
+    "L_replay": 5.630774495614456,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 5.6405285877758065,
+      "basic": 5.630774495614456
+    },
+    "expF_deploy_ref": null,
+    "bars": {
+      "prior": null,
+      "improv": 5.651,
+      "plus_e": 5.6239
+    },
+    "flags": {
+      "prior": "n/a",
+      "improv": "BEAT+0.020226",
+      "plus_e": "miss-0.006874"
+    },
+    "round3_vs_plus_e": "miss"
+  },
+  {
+    "n": 26,
+    "run": "basic_s202",
+    "arm": "basic",
+    "seed": 34,
+    "L_sweep": 5.710805462465304,
+    "L_replay": 5.710805462465304,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 5.721424295955593,
+      "basic": 5.710805462465304
+    },
+    "expF_deploy_ref": null,
+    "bars": {
+      "prior": null,
+      "improv": 5.7142,
+      "plus_e": 5.7097
+    },
+    "flags": {
+      "prior": "n/a",
+      "improv": "BEAT+0.003395",
+      "plus_e": "miss-0.001105"
+    },
+    "round3_vs_plus_e": "miss"
+  },
+  {
+    "n": 27,
+    "run": "basic_s202",
+    "arm": "basic",
+    "seed": 74,
+    "L_sweep": 5.715061950739772,
+    "L_replay": 5.715061950739772,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 5.72145923627679,
+      "basic": 5.715061950739772
+    },
+    "expF_deploy_ref": null,
+    "bars": {
+      "prior": null,
+      "improv": 5.7142,
+      "plus_e": 5.7142
+    },
+    "flags": {
+      "prior": "n/a",
+      "improv": "miss-0.000862",
+      "plus_e": "miss-0.000862"
+    },
+    "round3_vs_plus_e": "miss"
+  },
+  {
+    "n": 28,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 50,
+    "L_sweep": 5.91764306430006,
+    "L_replay": 5.91764306430006,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 5.925129188912524,
+      "basic": 5.91764306430006
+    },
+    "expF_deploy_ref": null,
+    "bars": {
+      "prior": null,
+      "improv": 5.9723,
+      "plus_e": 5.9089
+    },
+    "flags": {
+      "prior": "n/a",
+      "improv": "BEAT+0.054657",
+      "plus_e": "miss-0.008743"
+    },
+    "round3_vs_plus_e": "miss"
+  },
+  {
+    "n": 29,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 64,
+    "L_sweep": 6.000004002458568,
+    "L_replay": 6.000004002458568,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 6.007245988917058,
+      "basic": 6.000004002458568
+    },
+    "expF_deploy_ref": null,
+    "bars": {
+      "prior": null,
+      "improv": 6.0,
+      "plus_e": 6.0
+    },
+    "flags": {
+      "prior": "n/a",
+      "improv": "tie-0.000004",
+      "plus_e": "tie-0.000004"
+    },
+    "round3_vs_plus_e": "MATCH"
+  },
+  {
+    "n": 30,
+    "run": "basic_s101",
+    "arm": "basic",
+    "seed": 88,
+    "L_sweep": 6.000004280168425,
+    "L_replay": 6.000004280168425,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "total_seeds": 100,
+    "arm_best": {
+      "improve": 6.007243398854814,
+      "basic": 6.000004280168425
+    },
+    "expF_deploy_ref": null,
+    "bars": {
+      "prior": null,
+      "improv": 6.0045,
+      "plus_e": 6.0
+    },
+    "flags": {
+      "prior": "n/a",
+      "improv": "BEAT+0.004496",
+      "plus_e": "tie-0.000004"
+    },
+    "round3_vs_plus_e": "MATCH"
+  }
+]

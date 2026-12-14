@@ -1,0 +1,609 @@
+{
+  "initializer": {
+    "provider": "openrouter",
+    "model_id": "google/gemini-3.1-pro-preview",
+    "temperature": 0.6,
+    "max_output_tokens": 64000,
+    "programs_per_arm": 5,
+    "on_contract_violation": "resample",
+    "feasibility_gate_seconds": 20,
+    "manual_repairs_allowed": false,
+    "candidates_per_arm": 10,
+    "max_draws_per_arm": 40,
+    "start_matching": "pooled_median_gate_fitness"
+  },
+  "matching": {
+    "rule": "pooled_median_gate_fitness",
+    "target_L": 3.956394379146886,
+    "spread_L": 0.0034258457026328237,
+    "per_arm": {
+      "basic": {
+        "selected_L": [
+          3.9431518706732893,
+          3.952703097601409,
+          3.954409405460376,
+          3.9544452375698316,
+          3.964781807792092
+        ],
+        "mean_L": 3.9538982838193997,
+        "std_L": 0.006869139151359913,
+        "gap_to_target": -0.002496095327486181,
+        "candidates_L": [
+          3.9431518706732893,
+          3.952703097601409,
+          3.954409405460376,
+          3.9544452375698316,
+          3.964781807792092,
+          3.9953444708024177,
+          4.036053245774423,
+          4.090099403996542,
+          4.122806428306884,
+          5.309896692821701
+        ],
+        "rejected_draws": 8
+      },
+      "improve": {
+        "selected_L": [
+          3.9424464543908875,
+          3.94297705625986,
+          3.946937654359381,
+          3.9470043920535667,
+          3.9729966335201383
+        ],
+        "mean_L": 3.950472438116767,
+        "std_L": 0.011423297091699477,
+        "gap_to_target": -0.0059219410301190045,
+        "candidates_L": [
+          3.9382374566454525,
+          3.939097768296152,
+          3.9424464543908875,
+          3.94297705625986,
+          3.946937654359381,
+          3.9470043920535667,
+          3.9729966335201383,
+          3.9973471826367093,
+          4.163596155900216,
+          4.239144565351922
+        ],
+        "rejected_draws": 4
+      },
+      "mixed": {
+        "selected_L": [
+          3.9435479136706424,
+          3.9463730071650867,
+          3.952754751382413,
+          3.953909927236946,
+          3.95834352072394
+        ],
+        "mean_L": 3.9509858240358056,
+        "std_L": 0.00533696119764929,
+        "gap_to_target": -0.005408555111080293,
+        "candidates_L": [
+          3.9394425123508396,
+          3.9435479136706424,
+          3.9463730071650867,
+          3.952754751382413,
+          3.953909927236946,
+          3.95834352072394,
+          4.000392242343147,
+          4.003408669774935,
+          4.072610863625848,
+          4.919254287706085
+        ],
+        "rejected_draws": 5
+      }
+    }
+  },
+  "programs": [
+    {
+      "program": "problems/hex11_basic/initial_programs/seed1.py",
+      "arm": "basic",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "049f3e18ffef0448118b304ca1303182ce526c8b58abe18569f37443099b23e5",
+      "sampling_seed": 1015,
+      "program_sha256": "db7b560d9c1c23e8a0d25a7f860dc828675fa6a03e8d6d403ec7ede028858dd2",
+      "lines": 149,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.9431518706732893,
+        "proposals": 58,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": "problems/hex11_basic/initial_programs/seed2.py",
+      "arm": "basic",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "049f3e18ffef0448118b304ca1303182ce526c8b58abe18569f37443099b23e5",
+      "sampling_seed": 1003,
+      "program_sha256": "6f5a1d6c0ecf2ea7e6e8d278795e9bda59bbd683a449365ca88bf9d8e16561fa",
+      "lines": 173,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.952703097601409,
+        "proposals": 66,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": "problems/hex11_basic/initial_programs/seed3.py",
+      "arm": "basic",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "049f3e18ffef0448118b304ca1303182ce526c8b58abe18569f37443099b23e5",
+      "sampling_seed": 1002,
+      "program_sha256": "97e26ac13e511f2215422c65da401fdcae5b3cd03b290e6cf382414724cd33b4",
+      "lines": 245,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.954409405460376,
+        "proposals": 13,
+        "valid_rate": 0.7692307692307693
+      }
+    },
+    {
+      "program": "problems/hex11_basic/initial_programs/seed4.py",
+      "arm": "basic",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "049f3e18ffef0448118b304ca1303182ce526c8b58abe18569f37443099b23e5",
+      "sampling_seed": 1000,
+      "program_sha256": "26e5186e0addb44c46ddf3f4231f1e97dc8695f2baebc3f06b386d82afea08c3",
+      "lines": 223,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.9544452375698316,
+        "proposals": 58,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": "problems/hex11_basic/initial_programs/seed5.py",
+      "arm": "basic",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "049f3e18ffef0448118b304ca1303182ce526c8b58abe18569f37443099b23e5",
+      "sampling_seed": 1017,
+      "program_sha256": "c1a75de8b90c211d32bc9314c547ee6d5e6c9cc4ffe34d063980687d45071a0f",
+      "lines": 189,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.964781807792092,
+        "proposals": 15,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": null,
+      "arm": "basic",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "049f3e18ffef0448118b304ca1303182ce526c8b58abe18569f37443099b23e5",
+      "sampling_seed": 1001,
+      "program_sha256": "db2f9fef3728c3d35b82d7534a4975321524b5f10857bb56a8ab5dd6c08d8afa",
+      "lines": 170,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 4.036053245774423,
+        "proposals": 2,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": null,
+      "arm": "basic",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "049f3e18ffef0448118b304ca1303182ce526c8b58abe18569f37443099b23e5",
+      "sampling_seed": 1007,
+      "program_sha256": "8f60a97edbef573b5d50921580418095454a301c4e430a1fb6f23392e011f0c3",
+      "lines": 213,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 4.090099403996542,
+        "proposals": 72,
+        "valid_rate": 0.013888888888888888
+      }
+    },
+    {
+      "program": null,
+      "arm": "basic",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "049f3e18ffef0448118b304ca1303182ce526c8b58abe18569f37443099b23e5",
+      "sampling_seed": 1010,
+      "program_sha256": "84c813206e625513d06fed16118a6ded9a616e4ab9b769a8b1eaa1c85867134f",
+      "lines": 164,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 5.309896692821701,
+        "proposals": 1,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": null,
+      "arm": "basic",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "049f3e18ffef0448118b304ca1303182ce526c8b58abe18569f37443099b23e5",
+      "sampling_seed": 1013,
+      "program_sha256": "e305d46ac902c98b1c55b5ec8c25fd40e4b6fb1a2b59aed9d901381577c112d6",
+      "lines": 204,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 4.122806428306884,
+        "proposals": 19,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": null,
+      "arm": "basic",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "049f3e18ffef0448118b304ca1303182ce526c8b58abe18569f37443099b23e5",
+      "sampling_seed": 1014,
+      "program_sha256": "e9ac7fa57a2cc317645cc72778e2ad37eb33960c55e945ca339dc12cb3ea49b0",
+      "lines": 163,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.9953444708024177,
+        "proposals": 5,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": "problems/hex11_improve/initial_programs/seed1.py",
+      "arm": "improve",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "603a171969c16fbd2398c35500ed4ede5c5e1938019bf6b1d3098ab48735297b",
+      "sampling_seed": 1003,
+      "program_sha256": "0cb6316c1700ba721462f28779fd5887826712e099813572184cbcfee9821318",
+      "lines": 212,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.9424464543908875,
+        "proposals": 125,
+        "valid_rate": 0.992
+      }
+    },
+    {
+      "program": "problems/hex11_improve/initial_programs/seed2.py",
+      "arm": "improve",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "603a171969c16fbd2398c35500ed4ede5c5e1938019bf6b1d3098ab48735297b",
+      "sampling_seed": 1010,
+      "program_sha256": "6c831d41eddf60aacfcd7af07c7bd89223f0f6d034999bf2aac877e28156d7e0",
+      "lines": 185,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.94297705625986,
+        "proposals": 175,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": "problems/hex11_improve/initial_programs/seed3.py",
+      "arm": "improve",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "603a171969c16fbd2398c35500ed4ede5c5e1938019bf6b1d3098ab48735297b",
+      "sampling_seed": 1013,
+      "program_sha256": "f642d81fc2d768415f994e7473eab3d99d02324d8c76f243c3fd0f884f952d97",
+      "lines": 213,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.946937654359381,
+        "proposals": 175,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": "problems/hex11_improve/initial_programs/seed4.py",
+      "arm": "improve",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "603a171969c16fbd2398c35500ed4ede5c5e1938019bf6b1d3098ab48735297b",
+      "sampling_seed": 1001,
+      "program_sha256": "d6a338f68717766d4d9d9f82be39d7463fe5a7e3447dcd7e43bda58db043481c",
+      "lines": 219,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.9470043920535667,
+        "proposals": 175,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": "problems/hex11_improve/initial_programs/seed5.py",
+      "arm": "improve",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "603a171969c16fbd2398c35500ed4ede5c5e1938019bf6b1d3098ab48735297b",
+      "sampling_seed": 1000,
+      "program_sha256": "f2724519c1919ec5854311cbe06e7c5c81755dae822f8f353ed06f77e5fb6b58",
+      "lines": 250,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.9729966335201383,
+        "proposals": 175,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": null,
+      "arm": "improve",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "603a171969c16fbd2398c35500ed4ede5c5e1938019bf6b1d3098ab48735297b",
+      "sampling_seed": 1002,
+      "program_sha256": "e0b0ee9513b1d2c3382833d27b2e448e15805266ee202fbe68e10fce46dd589d",
+      "lines": 225,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.9973471826367093,
+        "proposals": 175,
+        "valid_rate": 0.10285714285714286
+      }
+    },
+    {
+      "program": null,
+      "arm": "improve",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "603a171969c16fbd2398c35500ed4ede5c5e1938019bf6b1d3098ab48735297b",
+      "sampling_seed": 1004,
+      "program_sha256": "4488ba6b962889d2dc110557d3be3d9009f0bbb0054554006c3ee9e180ffc8a0",
+      "lines": 171,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 4.239144565351922,
+        "proposals": 43,
+        "valid_rate": 0.9767441860465116
+      }
+    },
+    {
+      "program": null,
+      "arm": "improve",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "603a171969c16fbd2398c35500ed4ede5c5e1938019bf6b1d3098ab48735297b",
+      "sampling_seed": 1008,
+      "program_sha256": "6bdb445f7a62304c0aaffaddf98e89dfd23464b3e060caa7f9277d132215b184",
+      "lines": 205,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.939097768296152,
+        "proposals": 175,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": null,
+      "arm": "improve",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "603a171969c16fbd2398c35500ed4ede5c5e1938019bf6b1d3098ab48735297b",
+      "sampling_seed": 1009,
+      "program_sha256": "86f241a4b77274d3bb6d6c7b6293360d5c95305b73806edeff86ea7a444b45b9",
+      "lines": 190,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 4.163596155900216,
+        "proposals": 16,
+        "valid_rate": 0.5625
+      }
+    },
+    {
+      "program": null,
+      "arm": "improve",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "603a171969c16fbd2398c35500ed4ede5c5e1938019bf6b1d3098ab48735297b",
+      "sampling_seed": 1011,
+      "program_sha256": "4cec4b3fc7768a5fb29f6656e617595e7bb34a3d8452d2689ddac9de161d3541",
+      "lines": 202,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.9382374566454525,
+        "proposals": 175,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": "problems/hex11_mixed/initial_programs/seed1.py",
+      "arm": "mixed",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "2bdcba1924a066bb0ab7bf371dad9774a02652317ad8780754f3da8deb066873",
+      "sampling_seed": 1014,
+      "program_sha256": "340fc5b84b1d6b02bf939ad2e9d5301473f40cd604eda1cf2ef0ac00d63bdb03",
+      "lines": 169,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.9435479136706424,
+        "proposals": 175,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": "problems/hex11_mixed/initial_programs/seed2.py",
+      "arm": "mixed",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "2bdcba1924a066bb0ab7bf371dad9774a02652317ad8780754f3da8deb066873",
+      "sampling_seed": 1003,
+      "program_sha256": "3cc27466d142293354d05ae3610b5bc4126ae2836e23077d116bf79068d32a74",
+      "lines": 191,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.9463730071650867,
+        "proposals": 32,
+        "valid_rate": 0.96875
+      }
+    },
+    {
+      "program": "problems/hex11_mixed/initial_programs/seed3.py",
+      "arm": "mixed",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "2bdcba1924a066bb0ab7bf371dad9774a02652317ad8780754f3da8deb066873",
+      "sampling_seed": 1007,
+      "program_sha256": "42e575984d7f139ab72b2191ec603c6d8c8e00003c680a31b9d102dd9e0c3d2e",
+      "lines": 210,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.952754751382413,
+        "proposals": 175,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": "problems/hex11_mixed/initial_programs/seed4.py",
+      "arm": "mixed",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "2bdcba1924a066bb0ab7bf371dad9774a02652317ad8780754f3da8deb066873",
+      "sampling_seed": 1013,
+      "program_sha256": "1c73080d2bb9290a8a99cd3c6967354b411e0e36e5872af867a171b6b1aaa153",
+      "lines": 180,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.953909927236946,
+        "proposals": 161,
+        "valid_rate": 0.9937888198757764
+      }
+    },
+    {
+      "program": "problems/hex11_mixed/initial_programs/seed5.py",
+      "arm": "mixed",
+      "selected": true,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "2bdcba1924a066bb0ab7bf371dad9774a02652317ad8780754f3da8deb066873",
+      "sampling_seed": 1000,
+      "program_sha256": "c32b791d9c16cd0323c9743dc08fbd9095db22726d1841a7798c75b1400cf5ad",
+      "lines": 230,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.95834352072394,
+        "proposals": 175,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": null,
+      "arm": "mixed",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "2bdcba1924a066bb0ab7bf371dad9774a02652317ad8780754f3da8deb066873",
+      "sampling_seed": 1004,
+      "program_sha256": "ed7f8449acb46fef387e9e8bf344b96552e808f6b9e4159b85026a308f1fb5a4",
+      "lines": 176,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 4.072610863625848,
+        "proposals": 175,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": null,
+      "arm": "mixed",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "2bdcba1924a066bb0ab7bf371dad9774a02652317ad8780754f3da8deb066873",
+      "sampling_seed": 1006,
+      "program_sha256": "5adfe0606bfcd130e451fde948bc724220ecfedd62c37bb874f06754bf529cf1",
+      "lines": 150,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 4.919254287706085,
+        "proposals": 162,
+        "valid_rate": 0.9938271604938271
+      }
+    },
+    {
+      "program": null,
+      "arm": "mixed",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "2bdcba1924a066bb0ab7bf371dad9774a02652317ad8780754f3da8deb066873",
+      "sampling_seed": 1008,
+      "program_sha256": "0f3f4c01102c4c3dab6ed35adc3a64a7c66ed8c44a42c8ccc008f170de83bf0d",
+      "lines": 186,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 4.000392242343147,
+        "proposals": 175,
+        "valid_rate": 0.9885714285714285
+      }
+    },
+    {
+      "program": null,
+      "arm": "mixed",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "2bdcba1924a066bb0ab7bf371dad9774a02652317ad8780754f3da8deb066873",
+      "sampling_seed": 1011,
+      "program_sha256": "662cbd17715d70d393b26bdadcf60e1278c23a9016617549ebac1a02cae7cfe2",
+      "lines": 184,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 3.9394425123508396,
+        "proposals": 175,
+        "valid_rate": 1.0
+      }
+    },
+    {
+      "program": null,
+      "arm": "mixed",
+      "selected": false,
+      "model_id": "google/gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "prompt_sha256": "2bdcba1924a066bb0ab7bf371dad9774a02652317ad8780754f3da8deb066873",
+      "sampling_seed": 1012,
+      "program_sha256": "d210d5f6c6c63e773d32b1bec008780e2533d197448a1b90c64e266c688cf1f3",
+      "lines": 203,
+      "gate": {
+        "seconds": 20,
+        "outer_side": 4.003408669774935,
+        "proposals": 175,
+        "valid_rate": 1.0
+      }
+    }
+  ]
+}

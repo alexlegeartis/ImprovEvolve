@@ -1,0 +1,5267 @@
+{
+  "schema_version": 1,
+  "analysis": "Experiment A: three interfaces on spherical codes",
+  "metadata": {
+    "arms": [
+      {
+        "slug": "basic",
+        "display": "DirectEvolve",
+        "n_replicas": 5
+      },
+      {
+        "slug": "mixed",
+        "display": "UnifiedEvolve",
+        "n_replicas": 5
+      },
+      {
+        "slug": "improve",
+        "display": "ImprovEvolve",
+        "n_replicas": 5
+      }
+    ],
+    "primary_axis": "final_fitness",
+    "primary_inference": "unblocked Kruskal-Wallis and Mann-Whitney U",
+    "blocked_corroboration": "replica labels are launch windows only, not RNG pairing",
+    "bootstrap_resamples": 10000,
+    "rng_seed": 20260715,
+    "bootstrap_caveat": "n=5 has at most 5^5=3125 distinct ordered resamples; intervals are indicative, not exact",
+    "power_caveat": "minimum two-sided exact MW p at 5 versus 5 is 2/C(10,5)=2/252 approximately 0.0079",
+    "multiplicity": "Holm across three planned pairs separately within each axis and test family",
+    "trajectory_ordering": "iteration only; never created_at",
+    "trajectory_auc_definition": "integer-iteration right-continuous best-so-far step curve, truncated to and divided by the minimum maximum graded iteration"
+  },
+  "data_validation": {
+    "loader": "ImprovEvolve.eval_experiment_a",
+    "reference": "ImprovEvolve/results/per_run.json",
+    "exact_match": true,
+    "rows_checked": 15,
+    "fields_checked_per_row": 16,
+    "dropped_pre_experiment": [],
+    "discovery_log": [
+      "  r1 spherical_basic    graded=497  skipped_ungraded=6  outputs/expA_v2/basic_r1/storage/spherical_basic",
+      "  r2 spherical_basic    graded=494  skipped_ungraded=7  outputs/expA_v2/basic_r2/storage/spherical_basic",
+      "  r3 spherical_basic    graded=494  skipped_ungraded=9  outputs/expA_v2/basic_r3/storage/spherical_basic",
+      "  r4 spherical_basic    graded=494  skipped_ungraded=9  outputs/expA_v2/basic_r4/storage/spherical_basic",
+      "  r5 spherical_basic    graded=497  skipped_ungraded=4  outputs/expA_v2/basic_r5/storage/spherical_basic",
+      "  r1 spherical_mixed    graded=494  skipped_ungraded=10  outputs/expA_v2/mixed_r1/storage/spherical_mixed",
+      "  r2 spherical_mixed    graded=494  skipped_ungraded=8  outputs/expA_v2/mixed_r2/storage/spherical_mixed",
+      "  r3 spherical_mixed    graded=495  skipped_ungraded=9  outputs/expA_v2/mixed_r3/storage/spherical_mixed",
+      "  r4 spherical_mixed    graded=496  skipped_ungraded=10  outputs/expA_v2/mixed_r4/storage/spherical_mixed",
+      "  r5 spherical_mixed    graded=495  skipped_ungraded=7  outputs/expA_v2/mixed_r5/storage/spherical_mixed",
+      "  r1 spherical_improve  graded=496  skipped_ungraded=5  outputs/expA_v2/improve_r1/storage/spherical_improve",
+      "  r2 spherical_improve  graded=493  skipped_ungraded=9  outputs/expA_v2/improve_r2/storage/spherical_improve",
+      "  r3 spherical_improve  graded=495  skipped_ungraded=9  outputs/expA_v2/improve_r3/storage/spherical_improve",
+      "  r4 spherical_improve  graded=493  skipped_ungraded=9  outputs/expA_v2/improve_r4/storage/spherical_improve",
+      "  r5 spherical_improve  graded=495  skipped_ungraded=8  outputs/expA_v2/improve_r5/storage/spherical_improve"
+    ]
+  },
+  "trajectory": {
+    "common_max_iteration": 492,
+    "thresholds": [
+      0.15,
+      0.2,
+      0.25
+    ],
+    "unreached_policy": "censored/NA; never imputed"
+  },
+  "per_run": [
+    {
+      "arm": "basic",
+      "interface": "DirectEvolve",
+      "replica": 1,
+      "final_fitness": 0.051513,
+      "seed_fitness": 0.0,
+      "delta": 0.051513,
+      "gain_floored": 0.051513,
+      "champion_mean_mu": 0.48121,
+      "champion_mean_mu_proposed": 0.48121,
+      "champion_configs_improved": 8,
+      "champion_configs_dead": 0,
+      "champion_proposals": 28,
+      "champion_accepted": 8,
+      "invalid_fraction": 0.1388,
+      "mean_valid_rate": 0.4941,
+      "n_graded": 497,
+      "trajectory_auc_normalized": 0.03623028848711053,
+      "delta_trajectory_auc_normalized": 0.03623028848711053,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 496
+    },
+    {
+      "arm": "basic",
+      "interface": "DirectEvolve",
+      "replica": 2,
+      "final_fitness": 0.068343,
+      "seed_fitness": 0.0,
+      "delta": 0.068343,
+      "gain_floored": 0.068343,
+      "champion_mean_mu": 0.48109,
+      "champion_mean_mu_proposed": 0.48109,
+      "champion_configs_improved": 10,
+      "champion_configs_dead": 0,
+      "champion_proposals": 28,
+      "champion_accepted": 14,
+      "invalid_fraction": 0.1012,
+      "mean_valid_rate": 0.6645,
+      "n_graded": 494,
+      "trajectory_auc_normalized": 0.013394842519904405,
+      "delta_trajectory_auc_normalized": 0.013394842519904405,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 493
+    },
+    {
+      "arm": "basic",
+      "interface": "DirectEvolve",
+      "replica": 3,
+      "final_fitness": 0.068832,
+      "seed_fitness": 0.0,
+      "delta": 0.068832,
+      "gain_floored": 0.068832,
+      "champion_mean_mu": 0.481086,
+      "champion_mean_mu_proposed": 0.481086,
+      "champion_configs_improved": 12,
+      "champion_configs_dead": 0,
+      "champion_proposals": 28,
+      "champion_accepted": 14,
+      "invalid_fraction": 0.1397,
+      "mean_valid_rate": 0.5327,
+      "n_graded": 494,
+      "trajectory_auc_normalized": 0.022177086037679875,
+      "delta_trajectory_auc_normalized": 0.022177086037679875,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 494
+    },
+    {
+      "arm": "basic",
+      "interface": "DirectEvolve",
+      "replica": 4,
+      "final_fitness": 0.01587,
+      "seed_fitness": 0.0,
+      "delta": 0.01587,
+      "gain_floored": 0.01587,
+      "champion_mean_mu": 0.48135,
+      "champion_mean_mu_proposed": 0.48135,
+      "champion_configs_improved": 1,
+      "champion_configs_dead": 0,
+      "champion_proposals": 28,
+      "champion_accepted": 14,
+      "invalid_fraction": 0.1093,
+      "mean_valid_rate": 0.6072,
+      "n_graded": 494,
+      "trajectory_auc_normalized": 0.006776303100855059,
+      "delta_trajectory_auc_normalized": 0.006776303100855059,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 493
+    },
+    {
+      "arm": "basic",
+      "interface": "DirectEvolve",
+      "replica": 5,
+      "final_fitness": 8.2e-05,
+      "seed_fitness": 0.0,
+      "delta": 8.2e-05,
+      "gain_floored": 8.2e-05,
+      "champion_mean_mu": 0.481418,
+      "champion_mean_mu_proposed": 0.481418,
+      "champion_configs_improved": 4,
+      "champion_configs_dead": 0,
+      "champion_proposals": 255,
+      "champion_accepted": 197,
+      "invalid_fraction": 0.1187,
+      "mean_valid_rate": 0.5887,
+      "n_graded": 497,
+      "trajectory_auc_normalized": 7.328850265902602e-05,
+      "delta_trajectory_auc_normalized": 7.328850265902602e-05,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 496
+    },
+    {
+      "arm": "mixed",
+      "interface": "UnifiedEvolve",
+      "replica": 1,
+      "final_fitness": 0.015803,
+      "seed_fitness": 0.0,
+      "delta": 0.015803,
+      "gain_floored": 0.015803,
+      "champion_mean_mu": 0.481335,
+      "champion_mean_mu_proposed": 0.481335,
+      "champion_configs_improved": 4,
+      "champion_configs_dead": 0,
+      "champion_proposals": 28,
+      "champion_accepted": 14,
+      "invalid_fraction": 0.083,
+      "mean_valid_rate": 0.6555,
+      "n_graded": 494,
+      "trajectory_auc_normalized": 0.003433214162343174,
+      "delta_trajectory_auc_normalized": 0.003433214162343174,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 494
+    },
+    {
+      "arm": "mixed",
+      "interface": "UnifiedEvolve",
+      "replica": 2,
+      "final_fitness": 0.020856,
+      "seed_fitness": 0.0,
+      "delta": 0.020856,
+      "gain_floored": 0.020856,
+      "champion_mean_mu": 0.481349,
+      "champion_mean_mu_proposed": 0.481349,
+      "champion_configs_improved": 4,
+      "champion_configs_dead": 0,
+      "champion_proposals": 68,
+      "champion_accepted": 16,
+      "invalid_fraction": 0.0931,
+      "mean_valid_rate": 0.6002,
+      "n_graded": 494,
+      "trajectory_auc_normalized": 0.004738269935600122,
+      "delta_trajectory_auc_normalized": 0.004738269935600122,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 498
+    },
+    {
+      "arm": "mixed",
+      "interface": "UnifiedEvolve",
+      "replica": 3,
+      "final_fitness": 0.000167,
+      "seed_fitness": 0.0,
+      "delta": 0.000167,
+      "gain_floored": 0.000167,
+      "champion_mean_mu": 0.481418,
+      "champion_mean_mu_proposed": 0.481418,
+      "champion_configs_improved": 3,
+      "champion_configs_dead": 0,
+      "champion_proposals": 185,
+      "champion_accepted": 16,
+      "invalid_fraction": 0.1071,
+      "mean_valid_rate": 0.5913,
+      "n_graded": 495,
+      "trajectory_auc_normalized": 9.202049846144642e-05,
+      "delta_trajectory_auc_normalized": 9.202049846144642e-05,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 494
+    },
+    {
+      "arm": "mixed",
+      "interface": "UnifiedEvolve",
+      "replica": 4,
+      "final_fitness": 0.020167,
+      "seed_fitness": 0.0,
+      "delta": 0.020167,
+      "gain_floored": 0.020167,
+      "champion_mean_mu": 0.481338,
+      "champion_mean_mu_proposed": 0.481338,
+      "champion_configs_improved": 2,
+      "champion_configs_dead": 0,
+      "champion_proposals": 62,
+      "champion_accepted": 17,
+      "invalid_fraction": 0.0444,
+      "mean_valid_rate": 0.6689,
+      "n_graded": 496,
+      "trajectory_auc_normalized": 0.009126680957959637,
+      "delta_trajectory_auc_normalized": 0.009126680957959637,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 501
+    },
+    {
+      "arm": "mixed",
+      "interface": "UnifiedEvolve",
+      "replica": 5,
+      "final_fitness": 0.085989,
+      "seed_fitness": 0.0,
+      "delta": 0.085989,
+      "gain_floored": 0.086014,
+      "champion_mean_mu": 0.481002,
+      "champion_mean_mu_proposed": 0.481002,
+      "champion_configs_improved": 13,
+      "champion_configs_dead": 0,
+      "champion_proposals": 28,
+      "champion_accepted": 13,
+      "invalid_fraction": 0.0848,
+      "mean_valid_rate": 0.6546,
+      "n_graded": 495,
+      "trajectory_auc_normalized": 0.013293620022525517,
+      "delta_trajectory_auc_normalized": 0.013293620022525517,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 497
+    },
+    {
+      "arm": "improve",
+      "interface": "ImprovEvolve",
+      "replica": 1,
+      "final_fitness": 0.11124,
+      "seed_fitness": 0.0,
+      "delta": 0.11124,
+      "gain_floored": 0.11124,
+      "champion_mean_mu": 0.480917,
+      "champion_mean_mu_proposed": 0.480917,
+      "champion_configs_improved": 12,
+      "champion_configs_dead": 0,
+      "champion_proposals": 103,
+      "champion_accepted": 35,
+      "invalid_fraction": 0.1935,
+      "mean_valid_rate": 0.5546,
+      "n_graded": 496,
+      "trajectory_auc_normalized": 0.06223572209544106,
+      "delta_trajectory_auc_normalized": 0.06223572209544106,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 498
+    },
+    {
+      "arm": "improve",
+      "interface": "ImprovEvolve",
+      "replica": 2,
+      "final_fitness": 0.184409,
+      "seed_fitness": 0.0,
+      "delta": 0.184409,
+      "gain_floored": 0.185578,
+      "champion_mean_mu": 0.480526,
+      "champion_mean_mu_proposed": 0.480531,
+      "champion_configs_improved": 12,
+      "champion_configs_dead": 0,
+      "champion_proposals": 67,
+      "champion_accepted": 22,
+      "invalid_fraction": 0.3692,
+      "mean_valid_rate": 0.3898,
+      "n_graded": 493,
+      "trajectory_auc_normalized": 0.08913469432454922,
+      "delta_trajectory_auc_normalized": 0.08913469432454922,
+      "iterations_to_threshold": {
+        "0.15": 364,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 492
+    },
+    {
+      "arm": "improve",
+      "interface": "ImprovEvolve",
+      "replica": 3,
+      "final_fitness": 0.116586,
+      "seed_fitness": 0.0,
+      "delta": 0.116586,
+      "gain_floored": 0.11723,
+      "champion_mean_mu": 0.48085,
+      "champion_mean_mu_proposed": 0.480852,
+      "champion_configs_improved": 13,
+      "champion_configs_dead": 0,
+      "champion_proposals": 57,
+      "champion_accepted": 20,
+      "invalid_fraction": 0.2707,
+      "mean_valid_rate": 0.3915,
+      "n_graded": 495,
+      "trajectory_auc_normalized": 0.035572956021068525,
+      "delta_trajectory_auc_normalized": 0.035572956021068525,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 494
+    },
+    {
+      "arm": "improve",
+      "interface": "ImprovEvolve",
+      "replica": 4,
+      "final_fitness": 0.021584,
+      "seed_fitness": 0.0,
+      "delta": 0.021584,
+      "gain_floored": 0.021584,
+      "champion_mean_mu": 0.481346,
+      "champion_mean_mu_proposed": 0.481346,
+      "champion_configs_improved": 2,
+      "champion_configs_dead": 0,
+      "champion_proposals": 53,
+      "champion_accepted": 17,
+      "invalid_fraction": 0.2089,
+      "mean_valid_rate": 0.5637,
+      "n_graded": 493,
+      "trajectory_auc_normalized": 0.003285167904134467,
+      "delta_trajectory_auc_normalized": 0.003285167904134467,
+      "iterations_to_threshold": {
+        "0.15": null,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 492
+    },
+    {
+      "arm": "improve",
+      "interface": "ImprovEvolve",
+      "replica": 5,
+      "final_fitness": 0.167892,
+      "seed_fitness": 0.0,
+      "delta": 0.167892,
+      "gain_floored": 0.167892,
+      "champion_mean_mu": 0.480646,
+      "champion_mean_mu_proposed": 0.480646,
+      "champion_configs_improved": 14,
+      "champion_configs_dead": 0,
+      "champion_proposals": 104,
+      "champion_accepted": 28,
+      "invalid_fraction": 0.3596,
+      "mean_valid_rate": 0.3332,
+      "n_graded": 495,
+      "trajectory_auc_normalized": 0.0978660965133871,
+      "delta_trajectory_auc_normalized": 0.0978660965133871,
+      "iterations_to_threshold": {
+        "0.15": 398,
+        "0.20": null,
+        "0.25": null
+      },
+      "max_graded_iteration": 494
+    }
+  ],
+  "axes": {
+    "final_fitness": {
+      "label": "Final fitness",
+      "role": "preregistered primary",
+      "higher_is_better": true,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.051513,
+            0.068343,
+            0.068832,
+            0.01587,
+            8.2e-05
+          ],
+          "mean": 0.040928000000000006,
+          "sd": 0.03137896088942398,
+          "median": 0.051513,
+          "q1": 0.01587,
+          "q3": 0.068343,
+          "iqr": 0.052473000000000006,
+          "min": 8.2e-05,
+          "max": 0.068832,
+          "mean_bootstrap_ci_95": [
+            0.016683399999999998,
+            0.0651726
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.015803,
+            0.020856,
+            0.000167,
+            0.020167,
+            0.085989
+          ],
+          "mean": 0.0285964,
+          "sd": 0.03315411354266617,
+          "median": 0.020167,
+          "q1": 0.015803,
+          "q3": 0.020856,
+          "iqr": 0.0050529999999999985,
+          "min": 0.000167,
+          "max": 0.085989,
+          "mean_bootstrap_ci_95": [
+            0.008304800000000001,
+            0.05892519999999999
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.11124,
+            0.184409,
+            0.116586,
+            0.021584,
+            0.167892
+          ],
+          "mean": 0.1203422,
+          "sd": 0.063670400290873,
+          "median": 0.116586,
+          "q1": 0.11124,
+          "q3": 0.167892,
+          "iqr": 0.05665200000000001,
+          "min": 0.021584,
+          "max": 0.184409,
+          "mean_bootstrap_ci_95": [
+            0.0687768,
+            0.1664718
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              3.0,
+              3.0
+            ],
+            "average_rank": 2.4
+          },
+          "mixed": {
+            "ranks": [
+              3.0,
+              3.0,
+              3.0,
+              2.0,
+              2.0
+            ],
+            "average_rank": 2.6
+          },
+          "improve": {
+            "ranks": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "average_rank": 1.0
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 0.8647211631605728,
+          "pvalue": 0.24569999157012973,
+          "n": 5
+        },
+        "mixed": {
+          "statistic": 0.7719871040248947,
+          "pvalue": 0.046967487425336824,
+          "n": 5
+        },
+        "improve": {
+          "statistic": 0.9162739414035391,
+          "pvalue": 0.5061936202421446,
+          "n": 5
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": 6.740000000000009,
+          "pvalue": 0.03438963734347255
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": 7.6000000000000085,
+          "pvalue": 0.0223707718561655,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": 3.8186292530539845,
+          "pvalue": 0.07125822701336128,
+          "df_num": 2.0,
+          "df_denom": 7.581328355806073
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 14.0,
+            "pvalue_raw": 0.8412698412698413,
+            "pvalue_holm": 0.8412698412698413,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.12,
+            "magnitude": "negligible",
+            "bootstrap_ci_95": [
+              -0.6,
+              1.0
+            ]
+          },
+          "rank_biserial": 0.1200000000000001,
+          "wilcoxon_signed_rank": {
+            "statistic": 6.0,
+            "pvalue_raw": 0.8125,
+            "pvalue_holm": 0.8125,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 0.6040499134458428,
+            "pvalue": 0.5625933534599783,
+            "df": 7.975895996228792,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 3.0,
+            "pvalue_raw": 0.05555555555555555,
+            "pvalue_holm": 0.1111111111111111,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.76,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              -0.2
+            ]
+          },
+          "rank_biserial": -0.76,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -2.501669828037459,
+            "pvalue": 0.04753539546596986,
+            "df": 5.834841954266124,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 1.0,
+            "pvalue_raw": 0.015873015873015872,
+            "pvalue_holm": 0.047619047619047616,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.92,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              -0.52
+            ]
+          },
+          "rank_biserial": -0.92,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -2.8578292167163446,
+            "pvalue": 0.028774005862071624,
+            "df": 6.020598135294209,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "seed_fitness": {
+      "label": "Best-seed fitness",
+      "role": "confound diagnostic",
+      "higher_is_better": true,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "sd": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "mean_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "sd": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "mean_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "sd": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "mean_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "average_rank": 2.0
+          },
+          "mixed": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "average_rank": 2.0
+          },
+          "improve": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "average_rank": 2.0
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 1.0,
+          "pvalue": 1.0,
+          "n": 5,
+          "note": "constant values; normality is not identifiable"
+        },
+        "mixed": {
+          "statistic": 1.0,
+          "pvalue": 1.0,
+          "n": 5,
+          "note": "constant values; normality is not identifiable"
+        },
+        "improve": {
+          "statistic": 1.0,
+          "pvalue": 1.0,
+          "n": 5,
+          "note": "constant values; normality is not identifiable"
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": null,
+          "pvalue": null,
+          "note": "All numbers are identical in kruskal"
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": null,
+          "pvalue": null,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": null,
+          "pvalue": null,
+          "df_num": 2.0,
+          "df_denom": null
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 12.5,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.0,
+            "magnitude": "negligible",
+            "bootstrap_ci_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "rank_biserial": 0.0,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "degenerate all-zero differences"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 12.5,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.0,
+            "magnitude": "negligible",
+            "bootstrap_ci_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "rank_biserial": 0.0,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "degenerate all-zero differences"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 12.5,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.0,
+            "magnitude": "negligible",
+            "bootstrap_ci_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "rank_biserial": 0.0,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "degenerate all-zero differences"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "delta": {
+      "label": "Final minus best seed",
+      "role": "confound control",
+      "higher_is_better": true,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.051513,
+            0.068343,
+            0.068832,
+            0.01587,
+            8.2e-05
+          ],
+          "mean": 0.040928000000000006,
+          "sd": 0.03137896088942398,
+          "median": 0.051513,
+          "q1": 0.01587,
+          "q3": 0.068343,
+          "iqr": 0.052473000000000006,
+          "min": 8.2e-05,
+          "max": 0.068832,
+          "mean_bootstrap_ci_95": [
+            0.016683399999999998,
+            0.0651726
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.015803,
+            0.020856,
+            0.000167,
+            0.020167,
+            0.085989
+          ],
+          "mean": 0.0285964,
+          "sd": 0.03315411354266617,
+          "median": 0.020167,
+          "q1": 0.015803,
+          "q3": 0.020856,
+          "iqr": 0.0050529999999999985,
+          "min": 0.000167,
+          "max": 0.085989,
+          "mean_bootstrap_ci_95": [
+            0.008304800000000001,
+            0.05892519999999999
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.11124,
+            0.184409,
+            0.116586,
+            0.021584,
+            0.167892
+          ],
+          "mean": 0.1203422,
+          "sd": 0.063670400290873,
+          "median": 0.116586,
+          "q1": 0.11124,
+          "q3": 0.167892,
+          "iqr": 0.05665200000000001,
+          "min": 0.021584,
+          "max": 0.184409,
+          "mean_bootstrap_ci_95": [
+            0.06984599999999999,
+            0.1664718
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              3.0,
+              3.0
+            ],
+            "average_rank": 2.4
+          },
+          "mixed": {
+            "ranks": [
+              3.0,
+              3.0,
+              3.0,
+              2.0,
+              2.0
+            ],
+            "average_rank": 2.6
+          },
+          "improve": {
+            "ranks": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "average_rank": 1.0
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 0.8647211631605728,
+          "pvalue": 0.24569999157012973,
+          "n": 5
+        },
+        "mixed": {
+          "statistic": 0.7719871040248947,
+          "pvalue": 0.046967487425336824,
+          "n": 5
+        },
+        "improve": {
+          "statistic": 0.9162739414035391,
+          "pvalue": 0.5061936202421446,
+          "n": 5
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": 6.740000000000009,
+          "pvalue": 0.03438963734347255
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": 7.6000000000000085,
+          "pvalue": 0.0223707718561655,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": 3.8186292530539845,
+          "pvalue": 0.07125822701336128,
+          "df_num": 2.0,
+          "df_denom": 7.581328355806073
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 14.0,
+            "pvalue_raw": 0.8412698412698413,
+            "pvalue_holm": 0.8412698412698413,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.12,
+            "magnitude": "negligible",
+            "bootstrap_ci_95": [
+              -0.68,
+              1.0
+            ]
+          },
+          "rank_biserial": 0.1200000000000001,
+          "wilcoxon_signed_rank": {
+            "statistic": 6.0,
+            "pvalue_raw": 0.8125,
+            "pvalue_holm": 0.8125,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 0.6040499134458428,
+            "pvalue": 0.5625933534599783,
+            "df": 7.975895996228792,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 3.0,
+            "pvalue_raw": 0.05555555555555555,
+            "pvalue_holm": 0.1111111111111111,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.76,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              -0.2
+            ]
+          },
+          "rank_biserial": -0.76,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -2.501669828037459,
+            "pvalue": 0.04753539546596986,
+            "df": 5.834841954266124,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 1.0,
+            "pvalue_raw": 0.015873015873015872,
+            "pvalue_holm": 0.047619047619047616,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.92,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              -0.52
+            ]
+          },
+          "rank_biserial": -0.92,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -2.8578292167163446,
+            "pvalue": 0.028774005862071624,
+            "df": 6.020598135294209,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "gain_floored": {
+      "label": "Published gain_floored",
+      "role": "secondary exploratory",
+      "higher_is_better": true,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.051513,
+            0.068343,
+            0.068832,
+            0.01587,
+            8.2e-05
+          ],
+          "mean": 0.040928000000000006,
+          "sd": 0.03137896088942398,
+          "median": 0.051513,
+          "q1": 0.01587,
+          "q3": 0.068343,
+          "iqr": 0.052473000000000006,
+          "min": 8.2e-05,
+          "max": 0.068832,
+          "mean_bootstrap_ci_95": [
+            0.016683399999999998,
+            0.0651726
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.015803,
+            0.020856,
+            0.000167,
+            0.020167,
+            0.086014
+          ],
+          "mean": 0.0286014,
+          "sd": 0.033164932945808884,
+          "median": 0.020167,
+          "q1": 0.015803,
+          "q3": 0.020856,
+          "iqr": 0.0050529999999999985,
+          "min": 0.000167,
+          "max": 0.086014,
+          "mean_bootstrap_ci_95": [
+            0.008167,
+            0.058940199999999984
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.11124,
+            0.185578,
+            0.11723,
+            0.021584,
+            0.167892
+          ],
+          "mean": 0.12070480000000001,
+          "sd": 0.06395653521884999,
+          "median": 0.11723,
+          "q1": 0.11124,
+          "q3": 0.167892,
+          "iqr": 0.05665200000000001,
+          "min": 0.021584,
+          "max": 0.185578,
+          "mean_bootstrap_ci_95": [
+            0.0687768,
+            0.1671732
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              3.0,
+              3.0
+            ],
+            "average_rank": 2.4
+          },
+          "mixed": {
+            "ranks": [
+              3.0,
+              3.0,
+              3.0,
+              2.0,
+              2.0
+            ],
+            "average_rank": 2.6
+          },
+          "improve": {
+            "ranks": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "average_rank": 1.0
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 0.8647211631605728,
+          "pvalue": 0.24569999157012973,
+          "n": 5
+        },
+        "mixed": {
+          "statistic": 0.7719236161820469,
+          "pvalue": 0.04690734615874435,
+          "n": 5
+        },
+        "improve": {
+          "statistic": 0.9197071432598755,
+          "pvalue": 0.5280521877182136,
+          "n": 5
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": 6.740000000000009,
+          "pvalue": 0.03438963734347255
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": 7.6000000000000085,
+          "pvalue": 0.0223707718561655,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": 3.819764446318603,
+          "pvalue": 0.07124004255890787,
+          "df_num": 2.0,
+          "df_denom": 7.578148300628457
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 14.0,
+            "pvalue_raw": 0.8412698412698413,
+            "pvalue_holm": 0.8412698412698413,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.12,
+            "magnitude": "negligible",
+            "bootstrap_ci_95": [
+              -0.68,
+              1.0
+            ]
+          },
+          "rank_biserial": 0.1200000000000001,
+          "wilcoxon_signed_rank": {
+            "statistic": 6.0,
+            "pvalue_raw": 0.8125,
+            "pvalue_holm": 0.8125,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 0.6037010658376266,
+            "pvalue": 0.5628146679130721,
+            "df": 7.975610766979743,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 3.0,
+            "pvalue_raw": 0.05555555555555555,
+            "pvalue_holm": 0.1111111111111111,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.76,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              -0.2
+            ]
+          },
+          "rank_biserial": -0.76,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -2.5040342868502687,
+            "pvalue": 0.04748717868359283,
+            "df": 5.820263393355136,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 1.0,
+            "pvalue_raw": 0.015873015873015872,
+            "pvalue_holm": 0.047619047619047616,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.92,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              -0.52
+            ]
+          },
+          "rank_biserial": -0.92,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -2.858658607400042,
+            "pvalue": 0.028819610751394806,
+            "df": 6.006131867410393,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "champion_mean_mu": {
+      "label": "Champion accepted mean_mu",
+      "role": "secondary exploratory",
+      "higher_is_better": false,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.48121,
+            0.48109,
+            0.481086,
+            0.48135,
+            0.481418
+          ],
+          "mean": 0.48123079999999996,
+          "sd": 0.00015039680847677147,
+          "median": 0.48121,
+          "q1": 0.48109,
+          "q3": 0.48135,
+          "iqr": 0.00025999999999998247,
+          "min": 0.481086,
+          "max": 0.481418,
+          "mean_bootstrap_ci_95": [
+            0.48111240000000005,
+            0.48134920000000003
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.481335,
+            0.481349,
+            0.481418,
+            0.481338,
+            0.481002
+          ],
+          "mean": 0.48128840000000006,
+          "sd": 0.00016364993125572575,
+          "median": 0.481338,
+          "q1": 0.481335,
+          "q3": 0.481349,
+          "iqr": 1.4000000000014001e-05,
+          "min": 0.481002,
+          "max": 0.481418,
+          "mean_bootstrap_ci_95": [
+            0.48113799999999995,
+            0.4813854
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.480917,
+            0.480526,
+            0.48085,
+            0.481346,
+            0.480646
+          ],
+          "mean": 0.48085700000000003,
+          "sd": 0.0003149809518050183,
+          "median": 0.48085,
+          "q1": 0.480646,
+          "q3": 0.480917,
+          "iqr": 0.0002709999999999657,
+          "min": 0.480526,
+          "max": 0.481346,
+          "mean_bootstrap_ci_95": [
+            0.48062820000000006,
+            0.48110680000000006
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              3.0,
+              3.0
+            ],
+            "average_rank": 2.4
+          },
+          "mixed": {
+            "ranks": [
+              3.0,
+              3.0,
+              3.0,
+              1.0,
+              2.0
+            ],
+            "average_rank": 2.4
+          },
+          "improve": {
+            "ranks": [
+              1.0,
+              1.0,
+              1.0,
+              2.0,
+              1.0
+            ],
+            "average_rank": 1.2
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 0.8877789964452996,
+          "pvalue": 0.34605839919143944,
+          "n": 5
+        },
+        "mixed": {
+          "statistic": 0.7311691533673439,
+          "pvalue": 0.01973384223802451,
+          "n": 5
+        },
+        "improve": {
+          "statistic": 0.9388984618681251,
+          "pvalue": 0.6581611052067269,
+          "n": 5
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": 5.444722719141326,
+          "pvalue": 0.06571938395953827
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": 4.799999999999997,
+          "pvalue": 0.09071795328941264,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": 3.454604608128382,
+          "pvalue": 0.08596787174601897,
+          "df_num": 2.0,
+          "df_denom": 7.559862672249766
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": 11.5,
+            "pvalue_raw": 0.9165626446795413,
+            "pvalue_holm": 0.9165626446795413,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.08,
+            "magnitude": "negligible",
+            "bootstrap_ci_95": [
+              -0.92,
+              0.68
+            ]
+          },
+          "rank_biserial": -0.07999999999999996,
+          "wilcoxon_signed_rank": {
+            "statistic": 6.0,
+            "pvalue_raw": 0.8125,
+            "pvalue_holm": 0.8125,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -0.5794844857362227,
+            "pvalue": 0.578321702858652,
+            "df": 7.943612816856025,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": 22.0,
+            "pvalue_raw": 0.05555555555555555,
+            "pvalue_holm": 0.16666666666666666,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.76,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              0.2,
+              1.0
+            ]
+          },
+          "rank_biserial": 0.76,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 2.3946566697660874,
+            "pvalue": 0.05560653084629335,
+            "df": 5.733772456058841,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": 22.0,
+            "pvalue_raw": 0.05555555555555555,
+            "pvalue_holm": 0.16666666666666666,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.76,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              0.2,
+              1.0
+            ]
+          },
+          "rank_biserial": 0.76,
+          "wilcoxon_signed_rank": {
+            "statistic": 1.0,
+            "pvalue_raw": 0.125,
+            "pvalue_holm": 0.25,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 2.7176260317443557,
+            "pvalue": 0.03467777000462501,
+            "df": 6.012831843613164,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "champion_mean_mu_proposed": {
+      "label": "Champion proposed mean_mu",
+      "role": "secondary exploratory",
+      "higher_is_better": false,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.48121,
+            0.48109,
+            0.481086,
+            0.48135,
+            0.481418
+          ],
+          "mean": 0.48123079999999996,
+          "sd": 0.00015039680847677147,
+          "median": 0.48121,
+          "q1": 0.48109,
+          "q3": 0.48135,
+          "iqr": 0.00025999999999998247,
+          "min": 0.481086,
+          "max": 0.481418,
+          "mean_bootstrap_ci_95": [
+            0.48111240000000005,
+            0.48134920000000003
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.481335,
+            0.481349,
+            0.481418,
+            0.481338,
+            0.481002
+          ],
+          "mean": 0.48128840000000006,
+          "sd": 0.00016364993125572575,
+          "median": 0.481338,
+          "q1": 0.481335,
+          "q3": 0.481349,
+          "iqr": 1.4000000000014001e-05,
+          "min": 0.481002,
+          "max": 0.481418,
+          "mean_bootstrap_ci_95": [
+            0.48113859999999997,
+            0.4813854
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.480917,
+            0.480531,
+            0.480852,
+            0.481346,
+            0.480646
+          ],
+          "mean": 0.48085839999999996,
+          "sd": 0.000313661122869888,
+          "median": 0.480852,
+          "q1": 0.480646,
+          "q3": 0.480917,
+          "iqr": 0.0002709999999999657,
+          "min": 0.480531,
+          "max": 0.481346,
+          "mean_bootstrap_ci_95": [
+            0.4806412,
+            0.4811202
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              3.0,
+              3.0
+            ],
+            "average_rank": 2.4
+          },
+          "mixed": {
+            "ranks": [
+              3.0,
+              3.0,
+              3.0,
+              1.0,
+              2.0
+            ],
+            "average_rank": 2.4
+          },
+          "improve": {
+            "ranks": [
+              1.0,
+              1.0,
+              1.0,
+              2.0,
+              1.0
+            ],
+            "average_rank": 1.2
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 0.8877789964452996,
+          "pvalue": 0.34605839919143944,
+          "n": 5
+        },
+        "mixed": {
+          "statistic": 0.7311691533673439,
+          "pvalue": 0.01973384223802451,
+          "n": 5
+        },
+        "improve": {
+          "statistic": 0.936535299172164,
+          "pvalue": 0.6415583026106613,
+          "n": 5
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": 5.444722719141326,
+          "pvalue": 0.06571938395953827
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": 4.799999999999997,
+          "pvalue": 0.09071795328941264,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": 3.4562385850870316,
+          "pvalue": 0.08587251051237153,
+          "df_num": 2.0,
+          "df_denom": 7.562847408309684
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": 11.5,
+            "pvalue_raw": 0.9165626446795413,
+            "pvalue_holm": 0.9165626446795413,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.08,
+            "magnitude": "negligible",
+            "bootstrap_ci_95": [
+              -1.0,
+              0.68
+            ]
+          },
+          "rank_biserial": -0.07999999999999996,
+          "wilcoxon_signed_rank": {
+            "statistic": 6.0,
+            "pvalue_raw": 0.8125,
+            "pvalue_holm": 0.8125,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -0.5794844857362227,
+            "pvalue": 0.578321702858652,
+            "df": 7.943612816856025,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": 22.0,
+            "pvalue_raw": 0.05555555555555555,
+            "pvalue_holm": 0.16666666666666666,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.76,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              0.2,
+              1.0
+            ]
+          },
+          "rank_biserial": 0.76,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 2.39385313672968,
+            "pvalue": 0.055566584309426445,
+            "df": 5.746931963576864,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": 22.0,
+            "pvalue_raw": 0.05555555555555555,
+            "pvalue_holm": 0.16666666666666666,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.76,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              0.2,
+              1.0
+            ]
+          },
+          "rank_biserial": 0.76,
+          "wilcoxon_signed_rank": {
+            "statistic": 1.0,
+            "pvalue_raw": 0.125,
+            "pvalue_holm": 0.25,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 2.7177699966558895,
+            "pvalue": 0.034586679975451874,
+            "df": 6.0274743960349735,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "invalid_fraction": {
+      "label": "Invalid fraction",
+      "role": "secondary apparatus health",
+      "higher_is_better": false,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.1388,
+            0.1012,
+            0.1397,
+            0.1093,
+            0.1187
+          ],
+          "mean": 0.12154000000000001,
+          "sd": 0.017315397771925426,
+          "median": 0.1187,
+          "q1": 0.1093,
+          "q3": 0.1388,
+          "iqr": 0.029500000000000012,
+          "min": 0.1012,
+          "max": 0.1397,
+          "mean_bootstrap_ci_95": [
+            0.10794,
+            0.13513999999999998
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.083,
+            0.0931,
+            0.1071,
+            0.0444,
+            0.0848
+          ],
+          "mean": 0.08248,
+          "sd": 0.023316667857993773,
+          "median": 0.0848,
+          "q1": 0.083,
+          "q3": 0.0931,
+          "iqr": 0.010099999999999998,
+          "min": 0.0444,
+          "max": 0.1071,
+          "mean_bootstrap_ci_95": [
+            0.061860000000000005,
+            0.09818
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.1935,
+            0.3692,
+            0.2707,
+            0.2089,
+            0.3596
+          ],
+          "mean": 0.28037999999999996,
+          "sd": 0.08203052480631827,
+          "median": 0.2707,
+          "q1": 0.2089,
+          "q3": 0.3596,
+          "iqr": 0.15069999999999997,
+          "min": 0.1935,
+          "max": 0.3692,
+          "mean_bootstrap_ci_95": [
+            0.21509999999999999,
+            0.34565999999999997
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "average_rank": 2.0
+          },
+          "mixed": {
+            "ranks": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "average_rank": 1.0
+          },
+          "improve": {
+            "ranks": [
+              3.0,
+              3.0,
+              3.0,
+              3.0,
+              3.0
+            ],
+            "average_rank": 3.0
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 0.8920772697768987,
+          "pvalue": 0.36765650684009554,
+          "n": 5
+        },
+        "mixed": {
+          "statistic": 0.8947327111465467,
+          "pvalue": 0.38146152730201355,
+          "n": 5
+        },
+        "improve": {
+          "statistic": 0.871411796523949,
+          "pvalue": 0.2721875461844889,
+          "n": 5
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": 12.02000000000001,
+          "pvalue": 0.002454088180413905
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": 10.0,
+          "pvalue": 0.006737946999085468,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": 13.975164901074578,
+          "pvalue": 0.0035220630516939943,
+          "df_num": 2.0,
+          "df_denom": 7.051233254392033
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": 24.0,
+            "pvalue_raw": 0.015873015873015872,
+            "pvalue_holm": 0.023809523809523808,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.92,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              0.52,
+              1.0
+            ]
+          },
+          "rank_biserial": 0.9199999999999999,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 3.0073035851553347,
+            "pvalue": 0.018532847546781035,
+            "df": 7.382984298128056,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.007936507936507936,
+            "pvalue_holm": 0.023809523809523808,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -1.0,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              -1.0
+            ]
+          },
+          "rank_biserial": -1.0,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -4.2364624441895105,
+            "pvalue": 0.011079629077694575,
+            "df": 4.355748107669393,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.007936507936507936,
+            "pvalue_holm": 0.023809523809523808,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -1.0,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              -1.0
+            ]
+          },
+          "rank_biserial": -1.0,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -5.1890007810719885,
+            "pvalue": 0.0043327379221784436,
+            "df": 4.642164396821161,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "mean_valid_rate": {
+      "label": "Mean valid rate",
+      "role": "secondary apparatus health",
+      "higher_is_better": true,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.4941,
+            0.6645,
+            0.5327,
+            0.6072,
+            0.5887
+          ],
+          "mean": 0.57744,
+          "sd": 0.06621765625571475,
+          "median": 0.5887,
+          "q1": 0.5327,
+          "q3": 0.6072,
+          "iqr": 0.07450000000000001,
+          "min": 0.4941,
+          "max": 0.6645,
+          "mean_bootstrap_ci_95": [
+            0.52498,
+            0.62668
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.6555,
+            0.6002,
+            0.5913,
+            0.6689,
+            0.6546
+          ],
+          "mean": 0.6341,
+          "sd": 0.0356030195348653,
+          "median": 0.6546,
+          "q1": 0.6002,
+          "q3": 0.6555,
+          "iqr": 0.055300000000000016,
+          "min": 0.5913,
+          "max": 0.6689,
+          "mean_bootstrap_ci_95": [
+            0.60682,
+            0.6606799999999999
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.5546,
+            0.3898,
+            0.3915,
+            0.5637,
+            0.3332
+          ],
+          "mean": 0.44656,
+          "sd": 0.10547299654413919,
+          "median": 0.3915,
+          "q1": 0.3898,
+          "q3": 0.5546,
+          "iqr": 0.1648,
+          "min": 0.3332,
+          "max": 0.5637,
+          "mean_bootstrap_ci_95": [
+            0.3675,
+            0.5270999999999999
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              3.0,
+              1.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "average_rank": 2.0
+          },
+          "mixed": {
+            "ranks": [
+              1.0,
+              2.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "average_rank": 1.2
+          },
+          "improve": {
+            "ranks": [
+              2.0,
+              3.0,
+              3.0,
+              3.0,
+              3.0
+            ],
+            "average_rank": 2.8
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 0.9819680993546115,
+          "pvalue": 0.9448679081671623,
+          "n": 5
+        },
+        "mixed": {
+          "statistic": 0.8313164607604633,
+          "pvalue": 0.142312720038048,
+          "n": 5
+        },
+        "improve": {
+          "statistic": 0.8368771181552198,
+          "pvalue": 0.15647315864795752,
+          "n": 5
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": 8.060000000000002,
+          "pvalue": 0.01777432995365942
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": 6.400000000000006,
+          "pvalue": 0.04076220397836611,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": 7.045621793872064,
+          "pvalue": 0.02176475417061997,
+          "df_num": 2.0,
+          "df_denom": 6.850548883999331
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 6.0,
+            "pvalue_raw": 0.2222222222222222,
+            "pvalue_holm": 0.2222222222222222,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.52,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              0.2
+            ]
+          },
+          "rank_biserial": -0.52,
+          "wilcoxon_signed_rank": {
+            "statistic": 3.0,
+            "pvalue_raw": 0.3125,
+            "pvalue_holm": 0.375,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -1.6851824751666535,
+            "pvalue": 0.14184747774330161,
+            "df": 6.134317069916438,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 21.0,
+            "pvalue_raw": 0.09523809523809523,
+            "pvalue_holm": 0.19047619047619047,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.68,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              0.04,
+              1.0
+            ]
+          },
+          "rank_biserial": 0.6799999999999999,
+          "wilcoxon_signed_rank": {
+            "statistic": 2.0,
+            "pvalue_raw": 0.1875,
+            "pvalue_holm": 0.375,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 2.3499669592943286,
+            "pvalue": 0.052522316611429226,
+            "df": 6.729222404670143,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 25.0,
+            "pvalue_raw": 0.007936507936507936,
+            "pvalue_holm": 0.023809523809523808,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 1.0,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "rank_biserial": 1.0,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 3.767089760597709,
+            "pvalue": 0.01355868255077879,
+            "df": 4.899868053800962,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "champion_configs_improved": {
+      "label": "Champion configs improved",
+      "role": "secondary exploratory",
+      "higher_is_better": true,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            8,
+            10,
+            12,
+            1,
+            4
+          ],
+          "mean": 7.0,
+          "sd": 4.47213595499958,
+          "median": 8.0,
+          "q1": 4.0,
+          "q3": 10.0,
+          "iqr": 6.0,
+          "min": 1.0,
+          "max": 12.0,
+          "mean_bootstrap_ci_95": [
+            3.4,
+            10.4
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            4,
+            4,
+            3,
+            2,
+            13
+          ],
+          "mean": 5.2,
+          "sd": 4.43846820423443,
+          "median": 4.0,
+          "q1": 3.0,
+          "q3": 4.0,
+          "iqr": 1.0,
+          "min": 2.0,
+          "max": 13.0,
+          "mean_bootstrap_ci_95": [
+            2.6,
+            9.2
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            12,
+            12,
+            13,
+            2,
+            14
+          ],
+          "mean": 10.6,
+          "sd": 4.878524367060187,
+          "median": 12.0,
+          "q1": 12.0,
+          "q3": 13.0,
+          "iqr": 1.0,
+          "min": 2.0,
+          "max": 14.0,
+          "mean_bootstrap_ci_95": [
+            6.2,
+            13.2
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              3.0,
+              3.0
+            ],
+            "average_rank": 2.4
+          },
+          "mixed": {
+            "ranks": [
+              3.0,
+              3.0,
+              3.0,
+              1.5,
+              2.0
+            ],
+            "average_rank": 2.5
+          },
+          "improve": {
+            "ranks": [
+              1.0,
+              1.0,
+              1.0,
+              1.5,
+              1.0
+            ],
+            "average_rank": 1.1
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 0.9590430368717463,
+          "pvalue": 0.801304081130163,
+          "n": 5
+        },
+        "mixed": {
+          "statistic": 0.723840393757128,
+          "pvalue": 0.016730242530108637,
+          "n": 5
+        },
+        "improve": {
+          "statistic": 0.709239502923293,
+          "pvalue": 0.011933727085237284,
+          "n": 5
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": 2.626909090909089,
+          "pvalue": 0.2688895588836851
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": 6.421052631578957,
+          "pvalue": 0.04033537853783436,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": 1.5779826765718146,
+          "pvalue": 0.26453317410532534,
+          "df_num": 2.0,
+          "df_denom": 7.986212165752259
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 15.0,
+            "pvalue_raw": 0.6723358083659552,
+            "pvalue_holm": 0.6723358083659552,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.2,
+            "magnitude": "small",
+            "bootstrap_ci_95": [
+              -0.52,
+              1.0
+            ]
+          },
+          "rank_biserial": 0.19999999999999996,
+          "wilcoxon_signed_rank": {
+            "statistic": 5.5,
+            "pvalue_raw": 0.8125,
+            "pvalue_holm": 0.8125,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 0.6387960968889085,
+            "pvalue": 0.5408096406477798,
+            "df": 7.9995431993807795,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 5.0,
+            "pvalue_raw": 0.13879173842360976,
+            "pvalue_holm": 0.41637521527082927,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.6,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              0.04
+            ]
+          },
+          "rank_biserial": -0.6,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.0625,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -1.2163272811190746,
+            "pvalue": 0.25877871894271415,
+            "df": 7.940234261826911,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 7.0,
+            "pvalue_raw": 0.2903468336607644,
+            "pvalue_holm": 0.5806936673215288,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.44,
+            "magnitude": "medium",
+            "bootstrap_ci_95": [
+              -1.0,
+              0.28
+            ]
+          },
+          "rank_biserial": -0.43999999999999995,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.06559969214707187,
+            "pvalue_holm": 0.1875,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "approx"
+          },
+          "welch_t": {
+            "statistic": -1.8307714597761882,
+            "pvalue": 0.1048441046091468,
+            "df": 7.929556954731647,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "champion_configs_dead": {
+      "label": "Champion configs dead",
+      "role": "secondary exploratory",
+      "higher_is_better": false,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "sd": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "mean_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "sd": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "mean_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0,
+          "sd": 0.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "mean_bootstrap_ci_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "average_rank": 2.0
+          },
+          "mixed": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "average_rank": 2.0
+          },
+          "improve": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "average_rank": 2.0
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 1.0,
+          "pvalue": 1.0,
+          "n": 5,
+          "note": "constant values; normality is not identifiable"
+        },
+        "mixed": {
+          "statistic": 1.0,
+          "pvalue": 1.0,
+          "n": 5,
+          "note": "constant values; normality is not identifiable"
+        },
+        "improve": {
+          "statistic": 1.0,
+          "pvalue": 1.0,
+          "n": 5,
+          "note": "constant values; normality is not identifiable"
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": null,
+          "pvalue": null,
+          "note": "All numbers are identical in kruskal"
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": null,
+          "pvalue": null,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": null,
+          "pvalue": null,
+          "df_num": 2.0,
+          "df_denom": null
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": 12.5,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.0,
+            "magnitude": "negligible",
+            "bootstrap_ci_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "rank_biserial": 0.0,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "degenerate all-zero differences"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": 12.5,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.0,
+            "magnitude": "negligible",
+            "bootstrap_ci_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "rank_biserial": 0.0,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "degenerate all-zero differences"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": 12.5,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.0,
+            "magnitude": "negligible",
+            "bootstrap_ci_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "rank_biserial": 0.0,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "degenerate all-zero differences"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "champion_proposals": {
+      "label": "Champion proposals",
+      "role": "descriptive only; not an arm contrast",
+      "higher_is_better": true,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            28,
+            28,
+            28,
+            28,
+            255
+          ],
+          "mean": 73.4,
+          "sd": 101.51748617849044,
+          "median": 28.0,
+          "q1": 28.0,
+          "q3": 28.0,
+          "iqr": 0.0,
+          "min": 28.0,
+          "max": 255.0,
+          "mean_bootstrap_ci_95": [
+            28.0,
+            164.2
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            28,
+            68,
+            185,
+            62,
+            28
+          ],
+          "mean": 74.2,
+          "sd": 64.67766229541695,
+          "median": 62.0,
+          "q1": 28.0,
+          "q3": 68.0,
+          "iqr": 40.0,
+          "min": 28.0,
+          "max": 185.0,
+          "mean_bootstrap_ci_95": [
+            34.8,
+            130.2
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            103,
+            67,
+            57,
+            53,
+            104
+          ],
+          "mean": 76.8,
+          "sd": 24.903814968795444,
+          "median": 67.0,
+          "q1": 57.0,
+          "q3": 103.0,
+          "iqr": 46.0,
+          "min": 53.0,
+          "max": 104.0,
+          "mean_bootstrap_ci_95": [
+            57.4,
+            96.2
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              2.5,
+              3.0,
+              3.0,
+              3.0,
+              1.0
+            ],
+            "average_rank": 2.5
+          },
+          "mixed": {
+            "ranks": [
+              2.5,
+              1.0,
+              1.0,
+              1.0,
+              3.0
+            ],
+            "average_rank": 1.7
+          },
+          "improve": {
+            "ranks": [
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "average_rank": 1.8
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 0.552181683501241,
+          "pvalue": 0.00013097817774592973,
+          "n": 5
+        },
+        "mixed": {
+          "statistic": 0.7767158066767947,
+          "pvalue": 0.05164076715431686,
+          "n": 5
+        },
+        "improve": {
+          "statistic": 0.8162385673829751,
+          "pvalue": 0.10918086397825111,
+          "n": 5
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": 2.367999999999999,
+          "pvalue": 0.30605207860227085
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": 2.000000000000006,
+          "pvalue": 0.3678794411714413,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": 0.005136259282084222,
+          "pvalue": 0.9948810928227126,
+          "df_num": 2.0,
+          "df_denom": 6.265992601494129
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 9.0,
+            "pvalue_raw": 0.4801768899060772,
+            "pvalue_holm": 0.9603537798121544,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.28,
+            "magnitude": "small",
+            "bootstrap_ci_95": [
+              -1.0,
+              0.36
+            ]
+          },
+          "rank_biserial": -0.28,
+          "wilcoxon_signed_rank": {
+            "statistic": 4.0,
+            "pvalue_raw": 0.7150006546880893,
+            "pvalue_holm": 1.0,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "approx"
+          },
+          "welch_t": {
+            "statistic": -0.01486126515527263,
+            "pvalue": 0.9885701950860357,
+            "df": 6.787919101280739,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 5.0,
+            "pvalue_raw": 0.13137941896743693,
+            "pvalue_holm": 0.3941382569023108,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.6,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              0.2
+            ]
+          },
+          "rank_biserial": -0.6,
+          "wilcoxon_signed_rank": {
+            "statistic": 5.0,
+            "pvalue_raw": 0.625,
+            "pvalue_holm": 1.0,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -0.07273330479369597,
+            "pvalue": 0.9451521933634779,
+            "df": 4.479700355761548,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 10.0,
+            "pvalue_raw": 0.6751736149271245,
+            "pvalue_holm": 0.9603537798121544,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.2,
+            "magnitude": "small",
+            "bootstrap_ci_95": [
+              -0.92,
+              0.6
+            ]
+          },
+          "rank_biserial": -0.19999999999999996,
+          "wilcoxon_signed_rank": {
+            "statistic": 7.0,
+            "pvalue_raw": 1.0,
+            "pvalue_holm": 1.0,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -0.08388493517910145,
+            "pvalue": 0.9363052247453835,
+            "df": 5.160567283763424,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "champion_accepted": {
+      "label": "Champion accepted",
+      "role": "descriptive only; not an arm contrast",
+      "higher_is_better": true,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            8,
+            14,
+            14,
+            14,
+            197
+          ],
+          "mean": 49.4,
+          "sd": 82.55180191855293,
+          "median": 14.0,
+          "q1": 14.0,
+          "q3": 14.0,
+          "iqr": 0.0,
+          "min": 8.0,
+          "max": 197.0,
+          "mean_bootstrap_ci_95": [
+            10.4,
+            123.8
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            14,
+            16,
+            16,
+            17,
+            13
+          ],
+          "mean": 15.2,
+          "sd": 1.6431676725154984,
+          "median": 16.0,
+          "q1": 14.0,
+          "q3": 16.0,
+          "iqr": 2.0,
+          "min": 13.0,
+          "max": 17.0,
+          "mean_bootstrap_ci_95": [
+            13.8,
+            16.4
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            35,
+            22,
+            20,
+            17,
+            28
+          ],
+          "mean": 24.4,
+          "sd": 7.162401831787993,
+          "median": 22.0,
+          "q1": 20.0,
+          "q3": 28.0,
+          "iqr": 8.0,
+          "min": 17.0,
+          "max": 35.0,
+          "mean_bootstrap_ci_95": [
+            19.2,
+            30.0
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              3.0,
+              3.0,
+              3.0,
+              3.0,
+              1.0
+            ],
+            "average_rank": 2.6
+          },
+          "mixed": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              1.5,
+              3.0
+            ],
+            "average_rank": 2.1
+          },
+          "improve": {
+            "ranks": [
+              1.0,
+              1.0,
+              1.0,
+              1.5,
+              2.0
+            ],
+            "average_rank": 1.3
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 0.5788719233535196,
+          "pvalue": 0.00032134529572026664,
+          "n": 5
+        },
+        "mixed": {
+          "statistic": 0.9136686622329252,
+          "pvalue": 0.4899476092947184,
+          "n": 5
+        },
+        "improve": {
+          "statistic": 0.9408088849772137,
+          "pvalue": 0.6716626992960071,
+          "n": 5
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": 5.840145985401463,
+          "pvalue": 0.05392975067853366
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": 4.526315789473681,
+          "pvalue": 0.10402147666803775,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": 3.874798926278567,
+          "pvalue": 0.08780800529497823,
+          "df_num": 2.0,
+          "df_denom": 5.601301660187247
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 9.5,
+            "pvalue_raw": 0.5888091865408535,
+            "pvalue_holm": 0.5888091865408535,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.24,
+            "magnitude": "small",
+            "bootstrap_ci_95": [
+              -1.0,
+              0.52
+            ]
+          },
+          "rank_biserial": -0.24,
+          "wilcoxon_signed_rank": {
+            "statistic": 5.0,
+            "pvalue_raw": 0.625,
+            "pvalue_holm": 1.0,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 0.926186688620722,
+            "pvalue": 0.40673232035866047,
+            "df": 4.003169571610232,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 5.0,
+            "pvalue_raw": 0.13879173842360976,
+            "pvalue_holm": 0.2775834768472195,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.6,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              0.2
+            ]
+          },
+          "rank_biserial": -0.6,
+          "wilcoxon_signed_rank": {
+            "statistic": 5.0,
+            "pvalue_raw": 0.625,
+            "pvalue_holm": 1.0,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 0.6746366778007098,
+            "pvalue": 0.5363732580226825,
+            "df": 4.060218457661722,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 0.5,
+            "pvalue_raw": 0.015650539882205012,
+            "pvalue_holm": 0.04695161964661504,
+            "method": "asymptotic (ties present)",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.96,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              -0.76
+            ]
+          },
+          "rank_biserial": -0.96,
+          "wilcoxon_signed_rank": {
+            "statistic": 0.0,
+            "pvalue_raw": 0.06788915486182899,
+            "pvalue_holm": 0.20366746458548696,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "approx"
+          },
+          "welch_t": {
+            "statistic": -2.7994708494708487,
+            "pvalue": 0.043624187718145344,
+            "df": 4.41988950276243,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "trajectory_auc_normalized": {
+      "label": "Raw trajectory normalized AUC",
+      "role": "secondary trajectory",
+      "higher_is_better": true,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.03623028848711053,
+            0.013394842519904405,
+            0.022177086037679875,
+            0.006776303100855059,
+            7.328850265902602e-05
+          ],
+          "mean": 0.01573036172964178,
+          "sd": 0.014076407649923817,
+          "median": 0.013394842519904405,
+          "q1": 0.006776303100855059,
+          "q3": 0.022177086037679875,
+          "iqr": 0.015400782936824817,
+          "min": 7.328850265902602e-05,
+          "max": 0.03623028848711053,
+          "mean_bootstrap_ci_95": [
+            0.005418805145386515,
+            0.027528850919973303
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.003433214162343174,
+            0.004738269935600122,
+            9.202049846144642e-05,
+            0.009126680957959637,
+            0.013293620022525517
+          ],
+          "mean": 0.006136761115377978,
+          "sd": 0.005146942852676268,
+          "median": 0.004738269935600122,
+          "q1": 0.003433214162343174,
+          "q3": 0.009126680957959637,
+          "iqr": 0.005693466795616463,
+          "min": 9.202049846144642e-05,
+          "max": 0.013293620022525517,
+          "mean_bootstrap_ci_95": [
+            0.0023577478514418726,
+            0.01048815103757587
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.06223572209544106,
+            0.08913469432454922,
+            0.035572956021068525,
+            0.003285167904134467,
+            0.0978660965133871
+          ],
+          "mean": 0.057618927371716075,
+          "sd": 0.038963365020038915,
+          "median": 0.06223572209544106,
+          "q1": 0.035572956021068525,
+          "q3": 0.08913469432454922,
+          "iqr": 0.0535617383034807,
+          "min": 0.003285167904134467,
+          "max": 0.0978660965133871,
+          "mean_bootstrap_ci_95": [
+            0.026912630811604228,
+            0.08724746075426273
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              3.0
+            ],
+            "average_rank": 2.2
+          },
+          "mixed": {
+            "ranks": [
+              3.0,
+              3.0,
+              3.0,
+              1.0,
+              2.0
+            ],
+            "average_rank": 2.4
+          },
+          "improve": {
+            "ranks": [
+              1.0,
+              1.0,
+              1.0,
+              3.0,
+              1.0
+            ],
+            "average_rank": 1.4
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 0.9714829851071421,
+          "pvalue": 0.8846838932873948,
+          "n": 5
+        },
+        "mixed": {
+          "statistic": 0.971947976666931,
+          "pvalue": 0.8876029488200448,
+          "n": 5
+        },
+        "improve": {
+          "statistic": 0.9459088839141266,
+          "pvalue": 0.7079549487671423,
+          "n": 5
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": 4.560000000000002,
+          "pvalue": 0.10228420671553735
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": 2.8000000000000043,
+          "pvalue": 0.24659696394160596,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": 4.624713415006947,
+          "pvalue": 0.06059490081971801,
+          "df_num": 2.0,
+          "df_denom": 6.031956822950932
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 18.0,
+            "pvalue_raw": 0.30952380952380953,
+            "pvalue_holm": 0.30952380952380953,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.44,
+            "magnitude": "medium",
+            "bootstrap_ci_95": [
+              -0.36,
+              1.0
+            ]
+          },
+          "rank_biserial": 0.43999999999999995,
+          "wilcoxon_signed_rank": {
+            "statistic": 4.0,
+            "pvalue_raw": 0.4375,
+            "pvalue_holm": 0.4375,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 1.4312868929947637,
+            "pvalue": 0.21119684784827283,
+            "df": 5.050777686597802,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 5.0,
+            "pvalue_raw": 0.15079365079365079,
+            "pvalue_holm": 0.30158730158730157,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.6,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              0.12
+            ]
+          },
+          "rank_biserial": -0.6,
+          "wilcoxon_signed_rank": {
+            "statistic": 1.0,
+            "pvalue_raw": 0.125,
+            "pvalue_holm": 0.375,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -2.260920406540265,
+            "pvalue": 0.07298579401427924,
+            "df": 5.02665577686538,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 4.0,
+            "pvalue_raw": 0.09523809523809523,
+            "pvalue_holm": 0.2857142857142857,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.68,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              -0.04
+            ]
+          },
+          "rank_biserial": -0.6799999999999999,
+          "wilcoxon_signed_rank": {
+            "statistic": 1.0,
+            "pvalue_raw": 0.125,
+            "pvalue_holm": 0.375,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -2.9290642795220636,
+            "pvalue": 0.04108983767203473,
+            "df": 4.139554404381799,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "delta_trajectory_auc_normalized": {
+      "label": "Delta-trajectory normalized AUC",
+      "role": "secondary trajectory/confound control",
+      "higher_is_better": true,
+      "missing_policy": "none missing",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.03623028848711053,
+            0.013394842519904405,
+            0.022177086037679875,
+            0.006776303100855059,
+            7.328850265902602e-05
+          ],
+          "mean": 0.01573036172964178,
+          "sd": 0.014076407649923817,
+          "median": 0.013394842519904405,
+          "q1": 0.006776303100855059,
+          "q3": 0.022177086037679875,
+          "iqr": 0.015400782936824817,
+          "min": 7.328850265902602e-05,
+          "max": 0.03623028848711053,
+          "mean_bootstrap_ci_95": [
+            0.005418805145386515,
+            0.027528850919973303
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.003433214162343174,
+            0.004738269935600122,
+            9.202049846144642e-05,
+            0.009126680957959637,
+            0.013293620022525517
+          ],
+          "mean": 0.006136761115377978,
+          "sd": 0.005146942852676268,
+          "median": 0.004738269935600122,
+          "q1": 0.003433214162343174,
+          "q3": 0.009126680957959637,
+          "iqr": 0.005693466795616463,
+          "min": 9.202049846144642e-05,
+          "max": 0.013293620022525517,
+          "mean_bootstrap_ci_95": [
+            0.0023577478514418726,
+            0.01048815103757587
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 5,
+          "n_censored_or_missing": 0,
+          "values": [
+            0.06223572209544106,
+            0.08913469432454922,
+            0.035572956021068525,
+            0.003285167904134467,
+            0.0978660965133871
+          ],
+          "mean": 0.057618927371716075,
+          "sd": 0.038963365020038915,
+          "median": 0.06223572209544106,
+          "q1": 0.035572956021068525,
+          "q3": 0.08913469432454922,
+          "iqr": 0.0535617383034807,
+          "min": 0.003285167904134467,
+          "max": 0.0978660965133871,
+          "mean_bootstrap_ci_95": [
+            0.02691263081160423,
+            0.08724746075426273
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 5,
+        "replicas_used": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_arm": {
+          "basic": {
+            "ranks": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              3.0
+            ],
+            "average_rank": 2.2
+          },
+          "mixed": {
+            "ranks": [
+              3.0,
+              3.0,
+              3.0,
+              1.0,
+              2.0
+            ],
+            "average_rank": 2.4
+          },
+          "improve": {
+            "ranks": [
+              1.0,
+              1.0,
+              1.0,
+              3.0,
+              1.0
+            ],
+            "average_rank": 1.4
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": 0.9714829851071421,
+          "pvalue": 0.8846838932873948,
+          "n": 5
+        },
+        "mixed": {
+          "statistic": 0.971947976666931,
+          "pvalue": 0.8876029488200448,
+          "n": 5
+        },
+        "improve": {
+          "statistic": 0.9459088839141266,
+          "pvalue": 0.7079549487671423,
+          "n": 5
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": 4.560000000000002,
+          "pvalue": 0.10228420671553735
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": 2.8000000000000043,
+          "pvalue": 0.24659696394160596,
+          "n_complete_blocks": 5
+        },
+        "welch_anova_robustness": {
+          "statistic": 4.624713415006947,
+          "pvalue": 0.06059490081971801,
+          "df_num": 2.0,
+          "df_denom": 6.031956822950932
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 18.0,
+            "pvalue_raw": 0.30952380952380953,
+            "pvalue_holm": 0.30952380952380953,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": 0.44,
+            "magnitude": "medium",
+            "bootstrap_ci_95": [
+              -0.36,
+              1.0
+            ]
+          },
+          "rank_biserial": 0.43999999999999995,
+          "wilcoxon_signed_rank": {
+            "statistic": 4.0,
+            "pvalue_raw": 0.4375,
+            "pvalue_holm": 0.4375,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": 1.4312868929947637,
+            "pvalue": 0.21119684784827283,
+            "df": 5.050777686597802,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 5.0,
+            "pvalue_raw": 0.15079365079365079,
+            "pvalue_holm": 0.30158730158730157,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.6,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              0.12
+            ]
+          },
+          "rank_biserial": -0.6,
+          "wilcoxon_signed_rank": {
+            "statistic": 1.0,
+            "pvalue_raw": 0.125,
+            "pvalue_holm": 0.375,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -2.260920406540265,
+            "pvalue": 0.07298579401427924,
+            "df": 5.02665577686538,
+            "n_first": 5,
+            "n_second": 5
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "positive favors first arm",
+          "mann_whitney_u": {
+            "statistic": 4.0,
+            "pvalue_raw": 0.09523809523809523,
+            "pvalue_holm": 0.2857142857142857,
+            "method": "exact",
+            "n_first": 5,
+            "n_second": 5
+          },
+          "cliffs_delta": {
+            "estimate": -0.68,
+            "magnitude": "large",
+            "bootstrap_ci_95": [
+              -1.0,
+              -0.04
+            ]
+          },
+          "rank_biserial": -0.6799999999999999,
+          "wilcoxon_signed_rank": {
+            "statistic": 1.0,
+            "pvalue_raw": 0.125,
+            "pvalue_holm": 0.375,
+            "n_pairs": 5,
+            "replicas_used": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "method": "exact"
+          },
+          "welch_t": {
+            "statistic": -2.9290642795220636,
+            "pvalue": 0.04108983767203473,
+            "df": 4.139554404381799,
+            "n_first": 5,
+            "n_second": 5
+          }
+        }
+      }
+    },
+    "iterations_to_threshold_0.15": {
+      "label": "Iterations to fitness >= 0.15",
+      "role": "secondary exploratory trajectory",
+      "higher_is_better": false,
+      "missing_policy": "unreached is censored/NA and never imputed; tests use observed reaches only",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 0,
+          "n_censored_or_missing": 5,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean": null,
+          "sd": null,
+          "median": null,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "min": null,
+          "max": null,
+          "mean_bootstrap_ci_95": [
+            null,
+            null
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 0,
+          "n_censored_or_missing": 5,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean": null,
+          "sd": null,
+          "median": null,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "min": null,
+          "max": null,
+          "mean_bootstrap_ci_95": [
+            null,
+            null
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 2,
+          "n_censored_or_missing": 3,
+          "values": [
+            null,
+            364,
+            null,
+            null,
+            398
+          ],
+          "mean": 381.0,
+          "sd": 24.041630560342615,
+          "median": 381.0,
+          "q1": 372.5,
+          "q3": 389.5,
+          "iqr": 17.0,
+          "min": 364.0,
+          "max": 398.0,
+          "mean_bootstrap_ci_95": [
+            364.0,
+            398.0
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 0,
+        "replicas_used": [],
+        "per_arm": {
+          "basic": {
+            "ranks": [],
+            "average_rank": null
+          },
+          "mixed": {
+            "ranks": [],
+            "average_rank": null
+          },
+          "improve": {
+            "ranks": [],
+            "average_rank": null
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": null,
+          "pvalue": null,
+          "n": 0,
+          "note": "Shapiro-Wilk requires at least three observations"
+        },
+        "mixed": {
+          "statistic": null,
+          "pvalue": null,
+          "n": 0,
+          "note": "Shapiro-Wilk requires at least three observations"
+        },
+        "improve": {
+          "statistic": null,
+          "pvalue": null,
+          "n": 2,
+          "note": "Shapiro-Wilk requires at least three observations"
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": null,
+          "pvalue": null,
+          "note": "an arm has no observations"
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": null,
+          "pvalue": null,
+          "n_complete_blocks": 0,
+          "note": "fewer than two complete blocks; censored values were not imputed"
+        },
+        "welch_anova_robustness": {
+          "statistic": null,
+          "pvalue": null,
+          "df_num": null,
+          "df_denom": null,
+          "note": "at least two observations per arm are required"
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "method": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "one arm has no observations"
+          },
+          "cliffs_delta": {
+            "estimate": null,
+            "magnitude": null,
+            "bootstrap_ci_95": [
+              null,
+              null
+            ]
+          },
+          "rank_biserial": null,
+          "wilcoxon_signed_rank": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "n_pairs": 0,
+            "replicas_used": [],
+            "method": null,
+            "note": "fewer than two uncensored pairs; no imputation"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "at least two observations per arm are required"
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "method": null,
+            "n_first": 0,
+            "n_second": 2,
+            "note": "one arm has no observations"
+          },
+          "cliffs_delta": {
+            "estimate": null,
+            "magnitude": null,
+            "bootstrap_ci_95": [
+              null,
+              null
+            ]
+          },
+          "rank_biserial": null,
+          "wilcoxon_signed_rank": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "n_pairs": 0,
+            "replicas_used": [],
+            "method": null,
+            "note": "fewer than two uncensored pairs; no imputation"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 0,
+            "n_second": 2,
+            "note": "at least two observations per arm are required"
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "method": null,
+            "n_first": 0,
+            "n_second": 2,
+            "note": "one arm has no observations"
+          },
+          "cliffs_delta": {
+            "estimate": null,
+            "magnitude": null,
+            "bootstrap_ci_95": [
+              null,
+              null
+            ]
+          },
+          "rank_biserial": null,
+          "wilcoxon_signed_rank": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "n_pairs": 0,
+            "replicas_used": [],
+            "method": null,
+            "note": "fewer than two uncensored pairs; no imputation"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 0,
+            "n_second": 2,
+            "note": "at least two observations per arm are required"
+          }
+        }
+      }
+    },
+    "iterations_to_threshold_0.20": {
+      "label": "Iterations to fitness >= 0.20",
+      "role": "secondary exploratory trajectory",
+      "higher_is_better": false,
+      "missing_policy": "unreached is censored/NA and never imputed; tests use observed reaches only",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 0,
+          "n_censored_or_missing": 5,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean": null,
+          "sd": null,
+          "median": null,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "min": null,
+          "max": null,
+          "mean_bootstrap_ci_95": [
+            null,
+            null
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 0,
+          "n_censored_or_missing": 5,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean": null,
+          "sd": null,
+          "median": null,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "min": null,
+          "max": null,
+          "mean_bootstrap_ci_95": [
+            null,
+            null
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 0,
+          "n_censored_or_missing": 5,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean": null,
+          "sd": null,
+          "median": null,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "min": null,
+          "max": null,
+          "mean_bootstrap_ci_95": [
+            null,
+            null
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 0,
+        "replicas_used": [],
+        "per_arm": {
+          "basic": {
+            "ranks": [],
+            "average_rank": null
+          },
+          "mixed": {
+            "ranks": [],
+            "average_rank": null
+          },
+          "improve": {
+            "ranks": [],
+            "average_rank": null
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": null,
+          "pvalue": null,
+          "n": 0,
+          "note": "Shapiro-Wilk requires at least three observations"
+        },
+        "mixed": {
+          "statistic": null,
+          "pvalue": null,
+          "n": 0,
+          "note": "Shapiro-Wilk requires at least three observations"
+        },
+        "improve": {
+          "statistic": null,
+          "pvalue": null,
+          "n": 0,
+          "note": "Shapiro-Wilk requires at least three observations"
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": null,
+          "pvalue": null,
+          "note": "an arm has no observations"
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": null,
+          "pvalue": null,
+          "n_complete_blocks": 0,
+          "note": "fewer than two complete blocks; censored values were not imputed"
+        },
+        "welch_anova_robustness": {
+          "statistic": null,
+          "pvalue": null,
+          "df_num": null,
+          "df_denom": null,
+          "note": "at least two observations per arm are required"
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "method": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "one arm has no observations"
+          },
+          "cliffs_delta": {
+            "estimate": null,
+            "magnitude": null,
+            "bootstrap_ci_95": [
+              null,
+              null
+            ]
+          },
+          "rank_biserial": null,
+          "wilcoxon_signed_rank": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "n_pairs": 0,
+            "replicas_used": [],
+            "method": null,
+            "note": "fewer than two uncensored pairs; no imputation"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "at least two observations per arm are required"
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "method": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "one arm has no observations"
+          },
+          "cliffs_delta": {
+            "estimate": null,
+            "magnitude": null,
+            "bootstrap_ci_95": [
+              null,
+              null
+            ]
+          },
+          "rank_biserial": null,
+          "wilcoxon_signed_rank": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "n_pairs": 0,
+            "replicas_used": [],
+            "method": null,
+            "note": "fewer than two uncensored pairs; no imputation"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "at least two observations per arm are required"
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "method": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "one arm has no observations"
+          },
+          "cliffs_delta": {
+            "estimate": null,
+            "magnitude": null,
+            "bootstrap_ci_95": [
+              null,
+              null
+            ]
+          },
+          "rank_biserial": null,
+          "wilcoxon_signed_rank": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "n_pairs": 0,
+            "replicas_used": [],
+            "method": null,
+            "note": "fewer than two uncensored pairs; no imputation"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "at least two observations per arm are required"
+          }
+        }
+      }
+    },
+    "iterations_to_threshold_0.25": {
+      "label": "Iterations to fitness >= 0.25",
+      "role": "secondary exploratory trajectory",
+      "higher_is_better": false,
+      "missing_policy": "unreached is censored/NA and never imputed; tests use observed reaches only",
+      "per_arm": {
+        "basic": {
+          "n_total": 5,
+          "n": 0,
+          "n_censored_or_missing": 5,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean": null,
+          "sd": null,
+          "median": null,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "min": null,
+          "max": null,
+          "mean_bootstrap_ci_95": [
+            null,
+            null
+          ]
+        },
+        "mixed": {
+          "n_total": 5,
+          "n": 0,
+          "n_censored_or_missing": 5,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean": null,
+          "sd": null,
+          "median": null,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "min": null,
+          "max": null,
+          "mean_bootstrap_ci_95": [
+            null,
+            null
+          ]
+        },
+        "improve": {
+          "n_total": 5,
+          "n": 0,
+          "n_censored_or_missing": 5,
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean": null,
+          "sd": null,
+          "median": null,
+          "q1": null,
+          "q3": null,
+          "iqr": null,
+          "min": null,
+          "max": null,
+          "mean_bootstrap_ci_95": [
+            null,
+            null
+          ]
+        }
+      },
+      "average_within_replica_rank": {
+        "n_complete_blocks": 0,
+        "replicas_used": [],
+        "per_arm": {
+          "basic": {
+            "ranks": [],
+            "average_rank": null
+          },
+          "mixed": {
+            "ranks": [],
+            "average_rank": null
+          },
+          "improve": {
+            "ranks": [],
+            "average_rank": null
+          }
+        }
+      },
+      "normality_shapiro_wilk": {
+        "basic": {
+          "statistic": null,
+          "pvalue": null,
+          "n": 0,
+          "note": "Shapiro-Wilk requires at least three observations"
+        },
+        "mixed": {
+          "statistic": null,
+          "pvalue": null,
+          "n": 0,
+          "note": "Shapiro-Wilk requires at least three observations"
+        },
+        "improve": {
+          "statistic": null,
+          "pvalue": null,
+          "n": 0,
+          "note": "Shapiro-Wilk requires at least three observations"
+        }
+      },
+      "omnibus": {
+        "kruskal_wallis_unblocked_primary": {
+          "statistic": null,
+          "pvalue": null,
+          "note": "an arm has no observations"
+        },
+        "friedman_blocked_corroboration": {
+          "statistic": null,
+          "pvalue": null,
+          "n_complete_blocks": 0,
+          "note": "fewer than two complete blocks; censored values were not imputed"
+        },
+        "welch_anova_robustness": {
+          "statistic": null,
+          "pvalue": null,
+          "df_num": null,
+          "df_denom": null,
+          "note": "at least two observations per arm are required"
+        }
+      },
+      "pairwise": {
+        "basic_vs_mixed": {
+          "first_arm": "basic",
+          "second_arm": "mixed",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "method": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "one arm has no observations"
+          },
+          "cliffs_delta": {
+            "estimate": null,
+            "magnitude": null,
+            "bootstrap_ci_95": [
+              null,
+              null
+            ]
+          },
+          "rank_biserial": null,
+          "wilcoxon_signed_rank": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "n_pairs": 0,
+            "replicas_used": [],
+            "method": null,
+            "note": "fewer than two uncensored pairs; no imputation"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "at least two observations per arm are required"
+          }
+        },
+        "basic_vs_improve": {
+          "first_arm": "basic",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "method": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "one arm has no observations"
+          },
+          "cliffs_delta": {
+            "estimate": null,
+            "magnitude": null,
+            "bootstrap_ci_95": [
+              null,
+              null
+            ]
+          },
+          "rank_biserial": null,
+          "wilcoxon_signed_rank": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "n_pairs": 0,
+            "replicas_used": [],
+            "method": null,
+            "note": "fewer than two uncensored pairs; no imputation"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "at least two observations per arm are required"
+          }
+        },
+        "mixed_vs_improve": {
+          "first_arm": "mixed",
+          "second_arm": "improve",
+          "effect_direction": "negative favors first arm because lower is better",
+          "mann_whitney_u": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "method": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "one arm has no observations"
+          },
+          "cliffs_delta": {
+            "estimate": null,
+            "magnitude": null,
+            "bootstrap_ci_95": [
+              null,
+              null
+            ]
+          },
+          "rank_biserial": null,
+          "wilcoxon_signed_rank": {
+            "statistic": null,
+            "pvalue_raw": null,
+            "pvalue_holm": null,
+            "n_pairs": 0,
+            "replicas_used": [],
+            "method": null,
+            "note": "fewer than two uncensored pairs; no imputation"
+          },
+          "welch_t": {
+            "statistic": null,
+            "pvalue": null,
+            "df": null,
+            "n_first": 0,
+            "n_second": 0,
+            "note": "at least two observations per arm are required"
+          }
+        }
+      }
+    }
+  }
+}

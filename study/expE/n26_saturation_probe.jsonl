@@ -1,0 +1,7 @@
+{"program": "p0_improver", "items": 26, "seconds": 600.0, "fitness": -5.716603674192763, "is_valid": 1, "proposals": 419, "accepted": 21, "valid_rate": 0.9976133651551312}
+{"program": "p0_improver", "items": 26, "seconds": 900.0, "fitness": -5.716553212963467, "is_valid": 1, "proposals": 616, "accepted": 22, "valid_rate": 0.9983766233766234}
+{"program": "p0_improver", "items": 26, "seconds": 1200.0, "fitness": -5.716553212963467, "is_valid": 1, "proposals": 817, "accepted": 22, "valid_rate": 0.9987760097919217}
+{"program": "p0_improver", "items": 26, "seconds": 600.0, "fitness": -5.716553212963467, "is_valid": 1, "proposals": 835, "accepted": 22, "valid_rate": 0.9988023952095808}
+{"program": "p0_improver", "items": 26, "seconds": 600.0, "fitness": -5.716553212963467, "is_valid": 1, "proposals": 839, "accepted": 22, "valid_rate": 0.99880810488677}
+{"program": "p0_improver", "items": 26, "seconds": 300.0, "fitness": -5.716603674192763, "is_valid": 1, "proposals": 417, "accepted": 21, "valid_rate": 0.9976019184652278}
+{"program": "p0_improver", "items": 26, "seconds": 1800.0, "fitness": -5.716553212963467, "is_valid": 1, "proposals": 1247, "accepted": 22, "valid_rate": 0.9991980753809142}

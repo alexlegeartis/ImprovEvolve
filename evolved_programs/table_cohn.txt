@@ -1,0 +1,64 @@
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{C{1.2em}C{2.4em}C{4.1em}C{4.1em}C{4.1em}C{4.1em} @{\hspace{2em}} C{1.2em}C{2.4em}C{4.1em}C{4.1em}C{4.1em}C{4.1em}}
+\caption{The largest inner product $\mu(\mathcal{X})$ attained at each of the $90$ configurations of the scan, ten in each dimension $d \in [8,16]$, with $N \in [26,1021]$; smaller is better. \emph{IE} abbreviates \improvevolve. Every entry was obtained under the calibrated protocol $P^{\star}$ of \Cref{sec:spherical_calibrated_search}, applied identically to each program: the best of three seeds, $3540$ seconds of elapsed time for each configuration, starting from the catalogue of \citet{cohnSphericalCodes} in the snapshot retrieved on 19 and 20 June~2026. In each row, the digits at which the best of the three programs improves on the catalogue are set in bold and those at which the second best improves are underlined; an entry that does not improve on the catalogue, and a third improvement where all three improve, are left unmarked. The table is read in two halves, the second continuing to the right of the first. Fourteen of these ninety configurations form the development panel on which \emph{IE}++ was evolved and calibrated; they are listed in \Cref{sec:spherical_calibrated_search}, and \Cref{tab:spherical_holdout} reports the scan with those fourteen separated from the seventy-six that were held out for that program.} \label{tab:spherical_cohn} \\
+\toprule
+$d$ & $N$ & Cohn & \emph{IE} & \emph{IE}+E & \emph{IE}++ & $d$ & $N$ & Cohn & \emph{IE} & \emph{IE}+E & \emph{IE}++ \\
+\midrule
+\endfirsthead
+
+\multicolumn{12}{c}{{\bfseries \tablename\ \thetable{} -- continued}} \\
+\toprule
+$d$ & $N$ & Cohn & \emph{IE} & \emph{IE}+E & \emph{IE}++ & $d$ & $N$ & Cohn & \emph{IE} & \emph{IE}+E & \emph{IE}++ \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+% --- TABLE DATA ---
+8 & 26 & 0.17265 & 0.17265 & 0.17265 & 0.17265 & 12 & 642 & 0.49303 & 0.49286 & 0.49\underline{280} & 0.49\textbf{254} \\
+8 & 51 & 0.31644 & 0.31644 & 0.31644 & 0.31644 & 12 & 734 & 0.49681 & 0.49672 & 0.496\textbf{61} & 0.496\underline{62} \\
+8 & 86 & 0.40533 & 0.40533 & 0.40533 & 0.40533 & 12 & 855 & 0.52037 & 0.52037 & 0.52037 & 0.52037 \\
+8 & 283 & 0.58281 & 0.58281 & 0.58281 & 0.582\textbf{43} & 12 & 899 & 0.53252 & 0.53252 & 0.53252 & 0.53252 \\
+8 & 322 & 0.59702 & 0.59702 & 0.59702 & 0.59702 & 12 & 913 & 0.53527 & 0.53527 & 0.53527 & 0.53527 \\
+8 & 528 & 0.65577 & 0.65\textbf{479} & 0.65504 & 0.65\underline{490} & 13 & 69 & 0.20843 & 0.20842 & 0.20\underline{766} & 0.20\textbf{759} \\
+8 & 656 & 0.66736 & 0.667\underline{01} & 0.66736 & 0.66\textbf{661} & 13 & 90 & 0.24398 & 0.2439\underline{0} & 0.24398 & 0.24\textbf{107} \\
+8 & 669 & 0.67014 & 0.66928 & 0.6\textbf{6881} & 0.6\underline{6924} & 13 & 162 & 0.31368 & 0.31368 & 0.3136\underline{7} & 0.31\textbf{248} \\
+8 & 835 & 0.69934 & 0.69\textbf{893} & 0.69934 & 0.699\underline{20} & 13 & 244 & 0.37319 & 0.37301 & 0.37\underline{148} & 0.3\textbf{6843} \\
+8 & 873 & 0.70384 & 0.70343 & 0.703\underline{18} & 0.70\textbf{256} & 13 & 351 & 0.41208 & 0.41\underline{152} & 0.41158 & 0.41\textbf{102} \\
+9 & 32 & 0.15022 & 0.15022 & 0.15022 & 0.15022 & 13 & 592 & 0.46509 & 0.46\textbf{159} & 0.46509 & 0.46509 \\
+9 & 44 & 0.23355 & 0.23355 & 0.23355 & 0.23355 & 13 & 691 & 0.48288 & 0.482\underline{54} & 0.48256 & 0.482\textbf{52} \\
+9 & 521 & 0.59486 & 0.59270 & 0.59\underline{258} & 0.5\textbf{8990} & 13 & 725 & 0.48554 & 0.48\underline{499} & 0.48518 & 0.48\textbf{497} \\
+9 & 625 & 0.61687 & 0.61461 & 0.61\underline{460} & 0.61\textbf{373} & 13 & 818 & 0.49044 & 0.4\textbf{8943} & 0.4\underline{8957} & 0.48967 \\
+9 & 750 & 0.64604 & 0.64577 & 0.64\textbf{564} & 0.64\underline{567} & 13 & 882 & 0.49736 & 0.49637 & 0.49\textbf{570} & 0.49\underline{572} \\
+9 & 786 & 0.65067 & 0.65044 & 0.6\textbf{4988} & 0.650\underline{09} & 14 & 102 & 0.22829 & 0.22829 & 0.22829 & 0.22\textbf{734} \\
+9 & 838 & 0.65624 & 0.65612 & 0.65\textbf{575} & 0.65\underline{590} & 14 & 211 & 0.31596 & 0.31596 & 0.31596 & 0.31596 \\
+9 & 869 & 0.65963 & 0.65942 & 0.659\textbf{09} & 0.659\underline{10} & 14 & 212 & 0.31640 & 0.31640 & 0.316\underline{39} & 0.316\textbf{37} \\
+9 & 880 & 0.66063 & 0.66053 & 0.660\textbf{22} & 0.660\underline{29} & 14 & 642 & 0.43419 & 0.43419 & 0.43419 & 0.4341\textbf{8} \\
+9 & 886 & 0.66124 & 0.66114 & 0.66\textbf{079} & 0.66\underline{090} & 14 & 692 & 0.45402 & 0.45\textbf{377} & 0.45402 & 0.45402 \\
+10 & 91 & 0.32653 & 0.32635 & 0.326\textbf{29} & 0.326\underline{30} & 14 & 913 & 0.45520 & 0.45520 & 0.45520 & 0.45520 \\
+10 & 136 & 0.39348 & 0.39343 & 0.393\underline{35} & 0.39\textbf{293} & 14 & 922 & 0.45535 & 0.45535 & 0.45535 & 0.45535 \\
+10 & 271 & 0.48032 & 0.480\underline{16} & 0.48028 & 0.4\textbf{7853} & 14 & 925 & 0.45535 & 0.45535 & 0.45535 & 0.45535 \\
+10 & 314 & 0.49205 & 0.49\underline{181} & 0.49205 & 0.49\textbf{127} & 14 & 970 & 0.45562 & 0.45562 & 0.45562 & 0.45562 \\
+10 & 324 & 0.49474 & 0.49444 & 0.494\underline{29} & 0.49\textbf{382} & 14 & 1021 & 0.45758 & 0.45758 & 0.45758 & 0.45758 \\
+10 & 785 & 0.57554 & 0.57\textbf{380} & 0.57554 & 0.57\underline{455} & 15 & 208 & 0.26553 & 0.26553 & 0.26553 & 0.26553 \\
+10 & 827 & 0.58832 & 0.58\textbf{766} & 0.58832 & 0.58832 & 15 & 243 & 0.28637 & 0.28637 & 0.28637 & 0.28637 \\
+10 & 862 & 0.59325 & 0.59\textbf{253} & 0.59325 & 0.59325 & 15 & 380 & 0.36054 & 0.3\underline{5866} & 0.35883 & 0.3\textbf{5830} \\
+10 & 868 & 0.59411 & 0.59\textbf{325} & 0.59411 & 0.59411 & 15 & 425 & 0.37138 & 0.3713\underline{5} & 0.37138 & 0.37\textbf{043} \\
+10 & 912 & 0.59829 & 0.59829 & 0.59829 & 0.59829 & 15 & 436 & 0.37646 & 0.37646 & 0.37646 & 0.37646 \\
+11 & 84 & 0.26522 & 0.265\textbf{03} & 0.2652\underline{0} & 0.265\textbf{03} & 15 & 456 & 0.37646 & 0.37646 & 0.37646 & 0.37646 \\
+11 & 268 & 0.43926 & 0.43\underline{897} & 0.43926 & 0.43\textbf{852} & 15 & 491 & 0.39306 & 0.39\textbf{260} & 0.39306 & 0.39306 \\
+11 & 352 & 0.47738 & 0.47738 & 0.47738 & 0.47738 & 15 & 514 & 0.39554 & 0.39\textbf{484} & 0.39554 & 0.395\underline{14} \\
+11 & 373 & 0.48223 & 0.48\underline{180} & 0.48213 & 0.48\textbf{048} & 15 & 517 & 0.39605 & 0.39\textbf{555} & 0.39605 & 0.39605 \\
+11 & 407 & 0.48715 & 0.48\underline{668} & 0.48715 & 0.48\textbf{626} & 15 & 527 & 0.39763 & 0.39\underline{688} & 0.39763 & 0.39\textbf{657} \\
+11 & 521 & 0.49965 & 0.49965 & 0.49965 & 0.49965 & 16 & 88 & 0.16867 & 0.16867 & 0.16867 & 0.16867 \\
+11 & 590 & 0.49998 & 0.499\underline{71} & 0.499\textbf{69} & 0.49989 & 16 & 126 & 0.19999 & 0.19999 & 0.19999 & 0.19999 \\
+11 & 613 & 0.51325 & 0.51\textbf{236} & 0.51325 & 0.51325 & 16 & 160 & 0.20498 & 0.20498 & 0.20498 & 0.20498 \\
+11 & 692 & 0.54282 & 0.54198 & 0.54\textbf{185} & 0.54\underline{192} & 16 & 197 & 0.24996 & 0.24996 & 0.24996 & 0.249\textbf{89} \\
+11 & 740 & 0.55428 & 0.55355 & 0.55\textbf{204} & 0.55\underline{305} & 16 & 296 & 0.30606 & 0.30591 & 0.30\underline{497} & 0.\textbf{29865} \\
+12 & 95 & 0.26509 & 0.26509 & 0.26509 & 0.26509 & 16 & 341 & 0.33038 & 0.33037 & 0.330\underline{08} & 0.3\textbf{2985} \\
+12 & 240 & 0.39827 & 0.39\underline{795} & 0.39827 & 0.39\textbf{278} & 16 & 534 & 0.36744 & 0.36744 & 0.3674\textbf{0} & 0.3674\underline{1} \\
+12 & 331 & 0.43098 & 0.43098 & 0.43098 & 0.43098 & 16 & 688 & 0.39726 & 0.39726 & 0.39726 & 0.39726 \\
+12 & 343 & 0.43298 & 0.43122 & 0.43\underline{105} & 0.43\textbf{065} & 16 & 770 & 0.40000 & 0.40000 & 0.40000 & 0.40000 \\
+12 & 416 & 0.45118 & 0.4511\underline{0} & 0.45118 & 0.45\textbf{036} & 16 & 807 & 0.41152 & 0.41\underline{009} & 0.41152 & 0.4\textbf{0939} \\
+\end{longtable}

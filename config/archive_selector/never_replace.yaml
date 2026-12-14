@@ -1,0 +1,13 @@
+# Never-replace: occupied cells keep their incumbent forever. With
+# primary_resolution=1 (single cell) the archive is pinned to the seed program,
+# so children are graded but can never become parents — the "sample" lineage
+# arms of the expert-hint study (study/protocol/experiment_manifest.yaml,
+# sample_children_can_become_parents: false).
+# Empty-cell admission bypasses this comparator by design (archive_storage
+# admits into empty cells unconditionally), which is exactly what lets the
+# seed in at t=0.
+_target_: gigaevo.evolution.strategies.map_elites.NeverReplaceArchiveSelector
+fitness_keys:
+  - ${primary_key}
+fitness_key_higher_is_better:
+  - ${higher_is_better}

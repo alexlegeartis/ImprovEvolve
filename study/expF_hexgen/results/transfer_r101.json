@@ -1,0 +1,47 @@
+{
+  "champion": "study/expF_hexgen/champions/r101/top_1_7357188d-5d0.py",
+  "results": [
+    {
+      "n": 11,
+      "valid": true,
+      "L": 3.931037,
+      "seconds": 11.7
+    },
+    {
+      "n": 12,
+      "valid": true,
+      "L": 3.943114,
+      "seconds": 13.3
+    },
+    {
+      "n": 14,
+      "valid": true,
+      "L": 4.334239,
+      "seconds": 18.9
+    },
+    {
+      "n": 15,
+      "valid": true,
+      "L": 4.628699,
+      "seconds": 18.0
+    },
+    {
+      "n": 16,
+      "valid": true,
+      "L": 4.621171,
+      "seconds": 20.6
+    },
+    {
+      "n": 17,
+      "valid": true,
+      "L": 4.620722,
+      "seconds": 22.7
+    },
+    {
+      "n": 23,
+      "valid": true,
+      "L": 5.484615,
+      "seconds": 40.4
+    }
+  ]
+}

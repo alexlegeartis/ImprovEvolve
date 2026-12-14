@@ -1,0 +1,5 @@
+cell,hits,best_L_mean,best_L_std,delta_mean,delta_std,delta_min,delta_max,frac_improving_mean
+sample_no_hint,2/4,5.717207,0.006362,-6.54e-04,6.36e-03,-8.24e-03,6.09e-03,0.018
+sample_hint,3/4,5.729592,0.032763,-1.30e-02,3.28e-02,-6.21e-02,6.32e-03,0.135
+evolve_no_hint,1/4,5.758196,0.067154,-4.16e-02,6.71e-02,-1.41e-01,2.15e-03,0.017
+evolve_hint,3/4,5.715980,0.005968,5.73e-04,5.97e-03,-7.81e-03,6.33e-03,0.110

@@ -1,0 +1,71 @@
+--- spherical/improve
++++ spherical/mixed
+@@ -4,7 +4,7 @@
+   mu(X) = max_{i<j} <x_i, x_j>        (lower mu is better)
+ 
+ Regime: the grader never cold-starts. It seeds each evaluation with a strong
+-best-known configuration and measures how much improve() and perturb() lower mu
++best-known configuration and measures how much propose() lowers mu
+ below that baseline. You are floored at the baseline — non-improvement scores
+ zero, never negative.
+ 
+@@ -13,18 +13,17 @@
+ 
+ THE GRADER (per configuration)
+ - current = best-known config;  baseline = mu(current)
+-- improve(current): accept the result if it lowers mu
++- propose(current, intensity=0): accept the result if it lowers mu
+ - then R rounds of B steps:
+-    perturb(current, intensity) -> improve(result) -> accept only if it lowers mu
++    propose(current, intensity) -> accept only if it lowers mu
+   intensity sweeps high to low across each round (geometric schedule)
+   acceptance is monotone: mu can only decrease; ties accepted, regressions discarded
+ - per-config score = relative reduction of mu vs the baseline, clamped at zero
+-A raised exception costs only that one call (improve in stage A, or that one
+-perturb->improve pair in stage B). The run aborts only if no configuration ever
+-returns a valid array.
++A raised exception costs only that one call (that one propose call). The run
++aborts only if no configuration ever returns a valid array.
+ There is a generous per-configuration time budget. Spend it on depth: more
+-restarts, finer convergence, and more perturb->improve rounds all push mu lower.
+-The grader keeps the best configuration any completed improve()/perturb() call
++restarts, finer convergence, and more propose rounds all push mu lower.
++The grader keeps the best configuration any completed propose() call
+ returns, so a longer, deeper search never costs score; prefer an anytime
+ optimizer that keeps lowering mu over one that returns early.
+ 
+@@ -37,20 +36,24 @@
+ 
+ import numpy as np
+ 
+-class Improver:
++class Proposer:
+     def __init__(self, n: int, d: int, seed: int = 0): ...
+-    def generate_config(self, seed=None) -> np.ndarray: ...      # (n, d) unit-norm; interface only
+-    def improve(self, points: np.ndarray, seed=None) -> np.ndarray: ...
+-    def perturb(self, points: np.ndarray, intensity: float, seed=None) -> np.ndarray: ...
++    def propose(self, input_config, intensity: float, seed=None) -> np.ndarray: ...
+ 
+ def entrypoint():
+-    return Improver
++    return Proposer
+ 
+-- improve: refine a configuration toward lower mu; return (n, d) unit-norm.
+-- perturb: structured escape from a local optimum, scaled by intensity in [0, 1];
+-  return (n, d) unit-norm. Larger intensity means a larger structural move.
+-- generate_config is part of the interface; the grader warm-starts from the
+-  best-known config, not from generate_config.
++Implement a Python class with one method:
++
++propose(input_config, intensity, seed=None)
++
++- If input_config is None, propose a starting configuration.
++- Otherwise, return a candidate derived from the supplied incumbent.
++- intensity controls the scale of the attempted basin transition.
++- The method may internally initialize, perturb, locally optimize, or combine these operations.
++- The outer evaluator independently validates every candidate and accepts only feasible improvements.
++- Return (n, d) unit-norm. The grader warm-starts from the best-known config, so
++  input_config is normally that config rather than None.
+ 
+ Perturbation ideas that tend to work: target the active set (the pairs realizing
+ the current maximum); relax through a smooth surrogate of the max (LogSumExp,

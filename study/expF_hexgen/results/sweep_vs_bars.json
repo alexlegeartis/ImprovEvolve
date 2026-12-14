@@ -1,0 +1,249 @@
+[
+  {
+    "n": 11,
+    "champion": "r303",
+    "seed": 36,
+    "L_sweep": 3.927208775711974,
+    "L_replay": 3.927208775711974,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "bars": {
+      "prior": 3.9301,
+      "improv": 3.9245,
+      "plus_e": 3.9245
+    },
+    "flags": {
+      "prior": "BEAT+0.002891",
+      "improv": "miss-0.002709",
+      "plus_e": "miss-0.002709"
+    }
+  },
+  {
+    "n": 12,
+    "champion": "r303",
+    "seed": 25,
+    "L_sweep": 3.941806104263676,
+    "L_replay": 3.941806104263676,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "bars": {
+      "prior": 3.9419,
+      "improv": 3.9416,
+      "plus_e": 3.9416
+    },
+    "flags": {
+      "prior": "BEAT+0.000094",
+      "improv": "miss-0.000206",
+      "plus_e": "miss-0.000206"
+    }
+  },
+  {
+    "n": 13,
+    "champion": "r303",
+    "seed": 63,
+    "L_sweep": 4.000173206656482,
+    "L_replay": 4.000173206656482,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "bars": {
+      "prior": 4.0,
+      "improv": 4.0,
+      "plus_e": 4.0
+    },
+    "flags": {
+      "prior": "miss-0.000173",
+      "improv": "miss-0.000173",
+      "plus_e": "miss-0.000173"
+    }
+  },
+  {
+    "n": 14,
+    "champion": "r303",
+    "seed": 45,
+    "L_sweep": 4.269296849166027,
+    "L_replay": 4.269296849166027,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "bars": {
+      "prior": 4.2724,
+      "improv": 4.2724,
+      "plus_e": 4.269
+    },
+    "flags": {
+      "prior": "BEAT+0.003103",
+      "improv": "BEAT+0.003103",
+      "plus_e": "miss-0.000297"
+    }
+  },
+  {
+    "n": 15,
+    "champion": "r303",
+    "seed": 35,
+    "L_sweep": 4.447569761159038,
+    "L_replay": 4.447569761159038,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "bars": {
+      "prior": 4.4541,
+      "improv": 4.4473,
+      "plus_e": 4.4473
+    },
+    "flags": {
+      "prior": "BEAT+0.006530",
+      "improv": "miss-0.000270",
+      "plus_e": "miss-0.000270"
+    }
+  },
+  {
+    "n": 16,
+    "champion": "r303",
+    "seed": 69,
+    "L_sweep": 4.527757663053463,
+    "L_replay": 4.527757663053463,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "bars": {
+      "prior": 4.5363,
+      "improv": 4.5275,
+      "plus_e": 4.5275
+    },
+    "flags": {
+      "prior": "BEAT+0.008542",
+      "improv": "miss-0.000258",
+      "plus_e": "miss-0.000258"
+    }
+  },
+  {
+    "n": 17,
+    "champion": "r303",
+    "seed": 62,
+    "L_sweep": 4.6139487441965565,
+    "L_replay": 4.6139487441965565,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "bars": {
+      "prior": 4.6188,
+      "improv": 4.6188,
+      "plus_e": 4.6136
+    },
+    "flags": {
+      "prior": "BEAT+0.004851",
+      "improv": "BEAT+0.004851",
+      "plus_e": "miss-0.000349"
+    }
+  },
+  {
+    "n": 18,
+    "champion": "r202",
+    "seed": 45,
+    "L_sweep": 4.6188429265083295,
+    "L_replay": 4.6188429265083295,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "bars": {
+      "prior": 4.6188,
+      "improv": 4.6188,
+      "plus_e": 4.6188
+    },
+    "flags": {
+      "prior": "tie-0.000043",
+      "improv": "tie-0.000043",
+      "plus_e": "tie-0.000043"
+    }
+  },
+  {
+    "n": 19,
+    "champion": "r202",
+    "seed": 22,
+    "L_sweep": 4.61883263690467,
+    "L_replay": 4.61883263690467,
+    "replay_valid": true,
+    "valid_seeds": 99,
+    "bars": {
+      "prior": 4.6188,
+      "improv": 4.6188,
+      "plus_e": 4.6188
+    },
+    "flags": {
+      "prior": "tie-0.000033",
+      "improv": "tie-0.000033",
+      "plus_e": "tie-0.000033"
+    }
+  },
+  {
+    "n": 20,
+    "champion": "r303",
+    "seed": 27,
+    "L_sweep": 5.000230972228616,
+    "L_replay": 5.000230972228616,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "bars": {
+      "prior": 5.0,
+      "improv": 5.0,
+      "plus_e": 5.0
+    },
+    "flags": {
+      "prior": "miss-0.000231",
+      "improv": "miss-0.000231",
+      "plus_e": "miss-0.000231"
+    }
+  },
+  {
+    "n": 21,
+    "champion": "r303",
+    "seed": 43,
+    "L_sweep": 5.000231131193063,
+    "L_replay": 5.000231131193063,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "bars": {
+      "prior": 5.0,
+      "improv": 5.0,
+      "plus_e": 5.0
+    },
+    "flags": {
+      "prior": "miss-0.000231",
+      "improv": "miss-0.000231",
+      "plus_e": "miss-0.000231"
+    }
+  },
+  {
+    "n": 22,
+    "champion": "r303",
+    "seed": 66,
+    "L_sweep": 5.285894870737824,
+    "L_replay": 5.285894870737824,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "bars": {
+      "prior": 5.2856,
+      "improv": 5.2857,
+      "plus_e": 5.2856
+    },
+    "flags": {
+      "prior": "miss-0.000295",
+      "improv": "miss-0.000195",
+      "plus_e": "miss-0.000295"
+    }
+  },
+  {
+    "n": 23,
+    "champion": "r303",
+    "seed": 63,
+    "L_sweep": 5.400254246882193,
+    "L_replay": 5.400254246882193,
+    "replay_valid": true,
+    "valid_seeds": 100,
+    "bars": {
+      "prior": 5.4286,
+      "improv": 5.4848,
+      "plus_e": 5.4
+    },
+    "flags": {
+      "prior": "BEAT+0.028346",
+      "improv": "BEAT+0.084546",
+      "plus_e": "miss-0.000254"
+    }
+  }
+]

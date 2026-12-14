@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the ImprovEvolve paper when using this software or its results."
+title: "ImprovEvolve: Basin-Hopping Meets LLM-Guided Evolutionary Search"
+type: software
+authors:
+  - family-names: Kravatskiy
+    given-names: Alexey
+  - family-names: Khrulkov
+    given-names: Valentin
+  - family-names: Oseledets
+    given-names: Ivan
+preferred-citation:
+  type: article
+  title: "ImprovEvolve: Basin-Hopping Meets LLM-Guided Evolutionary Search"
+  authors:
+    - family-names: Kravatskiy
+      given-names: Alexey
+    - family-names: Khrulkov
+      given-names: Valentin
+    - family-names: Oseledets
+      given-names: Ivan
+  year: 2026
+  journal: arXiv
+  url: "https://arxiv.org/abs/2602.10233"

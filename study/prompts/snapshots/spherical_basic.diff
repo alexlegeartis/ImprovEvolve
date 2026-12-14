@@ -1,0 +1,76 @@
+--- spherical/improve
++++ spherical/basic
+@@ -4,7 +4,7 @@
+   mu(X) = max_{i<j} <x_i, x_j>        (lower mu is better)
+ 
+ Regime: the grader never cold-starts. It seeds each evaluation with a strong
+-best-known configuration and measures how much improve() and perturb() lower mu
++best-known configuration and measures how much solve() lowers mu
+ below that baseline. You are floored at the baseline — non-improvement scores
+ zero, never negative.
+ 
+@@ -13,18 +13,15 @@
+ 
+ THE GRADER (per configuration)
+ - current = best-known config;  baseline = mu(current)
+-- improve(current): accept the result if it lowers mu
+-- then R rounds of B steps:
+-    perturb(current, intensity) -> improve(result) -> accept only if it lowers mu
+-  intensity sweeps high to low across each round (geometric schedule)
++- solve(current) is called repeatedly until the total wall-clock budget is spent
++  each returned configuration is accepted only if it lowers mu
+   acceptance is monotone: mu can only decrease; ties accepted, regressions discarded
+ - per-config score = relative reduction of mu vs the baseline, clamped at zero
+-A raised exception costs only that one call (improve in stage A, or that one
+-perturb->improve pair in stage B). The run aborts only if no configuration ever
+-returns a valid array.
++A raised exception costs only that one call (that one solve call). The run aborts
++only if no configuration ever returns a valid array.
+ There is a generous per-configuration time budget. Spend it on depth: more
+-restarts, finer convergence, and more perturb->improve rounds all push mu lower.
+-The grader keeps the best configuration any completed improve()/perturb() call
++restarts, finer convergence, and deeper search inside each solve call all push mu lower.
++The grader keeps the best configuration any completed solve() call
+ returns, so a longer, deeper search never costs score; prefer an anytime
+ optimizer that keeps lowering mu over one that returns early.
+ 
+@@ -37,25 +34,28 @@
+ 
+ import numpy as np
+ 
+-class Improver:
++class Solver:
+     def __init__(self, n: int, d: int, seed: int = 0): ...
+-    def generate_config(self, seed=None) -> np.ndarray: ...      # (n, d) unit-norm; interface only
+-    def improve(self, points: np.ndarray, seed=None) -> np.ndarray: ...
+-    def perturb(self, points: np.ndarray, intensity: float, seed=None) -> np.ndarray: ...
++    def solve(self, points: np.ndarray, seed=None) -> np.ndarray: ...
+ 
+ def entrypoint():
+-    return Improver
++    return Solver
+ 
+-- improve: refine a configuration toward lower mu; return (n, d) unit-norm.
+-- perturb: structured escape from a local optimum, scaled by intensity in [0, 1];
+-  return (n, d) unit-norm. Larger intensity means a larger structural move.
+-- generate_config is part of the interface; the grader warm-starts from the
+-  best-known config, not from generate_config.
++Implement a Python class with one method:
++
++solve(points, seed=None)
++
++- You receive the best-known configuration. Return one with lower mu.
++- The evaluator calls solve repeatedly within ONE total wall-clock budget and keeps the best valid result. A single call may use all the time that remains.
++- seed differs on every call. A different seed must explore a different solution, or the repeated calls all recompute one answer and the budget is wasted.
++- There is no separate perturb operator and no intensity schedule. Any escape from a local optimum has to happen inside solve. State kept on self persists across calls, so managing your own search is your job.
++- The outer evaluator independently validates every candidate and accepts only feasible improvements.
++- Return (n, d) unit-norm.
+ 
+ Perturbation ideas that tend to work: target the active set (the pairs realizing
+ the current maximum); relax through a smooth surrogate of the max (LogSumExp,
+ Riesz s-energy) then sharpen; move on the sphere geometry (tangent steps,
+-geodesic updates, subset rotations); orchestrate these by intensity.
++geodesic updates, subset rotations); orchestrate these yourself, across and within repeated solve calls.
+ 
+ LIBRARIES VERIFIED IMPORTABLE
+ numpy, scipy, scikit-learn, jax, jaxopt, optax, optuna, and the standard library.

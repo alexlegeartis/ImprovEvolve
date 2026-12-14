@@ -1,0 +1,3 @@
+# Lightweight offline checks once installed. Use CPython 3.12 for the release checks.
+numpy==2.0.2
+scipy==1.13.1

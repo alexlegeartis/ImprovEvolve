@@ -1,0 +1,14 @@
+# Regenerated for the anonymous-review release. Three payloads were altered:
+# certificate_9_36_rational.json and certificate_14_154_rational.json had a
+# `witness_file` provenance field reduced to a bare file name (it held an
+# absolute path on the machine that produced them), and cert_stereographic.py
+# had one comment reworded. No mathematical field changed; the authoritative
+# copies are in certificates/ at the archive root.
+7f3f4d00ce676d1081ac64e6d81c3d20e798aa03ba21e01b7878ccf957d07cb7  verify_certificate.py
+98aea71f0f0468a9e8e32ebe379386a1f5c882ccc1c097c0042b7491b17830f0  verify_24_555.py
+8768d90258b48e16c924a751aace9ed3f1ba790ecb3efdc0542ee40c69c0b83e  cert_rational_points.py
+956a9a18888ae15ce56424af9071268405ac42d9c8b4ff644146f972ee49ee2e  cert_stereographic.py
+53d8580f5235c75e3e75c945c87f401d059f6cf6cd6e517ccf3821732a527045  certificate_9_36_rational.json
+8a90720e01f36a366f56219534be0f1c8394747a6757997bbb88efebe41cd3f8  certificate_14_154_rational.json
+f21bcedf8a7d581b46a55ad7782fb0c02e3c38dbe956b5dceb892dfe0fd4dcde  certificate_24_555_stereographic.json
+3a581afbd92f502333862e2074d49555f8e24b09259705b58006ec4c4fe17155  certificate_24_555_seidel272.json

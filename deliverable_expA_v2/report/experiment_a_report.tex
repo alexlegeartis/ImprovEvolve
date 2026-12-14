@@ -1,0 +1,550 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../results/}}
+
+\lstset{
+  basicstyle=\footnotesize\ttfamily,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  framesep=5pt,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  showstringspaces=false,
+}
+
+\definecolor{cbasic}{HTML}{4477AA}
+\definecolor{cmixed}{HTML}{CCBB44}
+\definecolor{cimprove}{HTML}{EE6677}
+
+\newcommand{\basic}{\textbf{\textcolor{cbasic}{DirectEvolve}}}
+\newcommand{\mixed}{\textbf{\textcolor{cmixed!80!black}{UnifiedEvolve}}}
+\newcommand{\improve}{\textbf{\textcolor{cimprove}{ImprovEvolve}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\muf}{\ensuremath{\mu}}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Experiment A (v2) --- The LLM-Interface Ablation on Spherical Codes}\\[4pt]
+\large A reviewer-proof statistical analysis of DirectEvolve vs.\ UnifiedEvolve vs.\ ImprovEvolve,
+with the seed-start confound removed by construction}
+\author{GigaEvo --- AAAI-27 resubmission}
+\date{2026-07-16}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Experiment~A isolates a single factor --- the \emph{program interface} the LLM is asked to
+implement --- while holding the evolutionary framework, the task, the grader, the model
+(\code{gemini3\_flash}), the budget (\code{max\_mutants}=500, \code{max\_tokens}=32000), and the
+scoring metric identical across three arms: \basic{} (a single monolithic \code{solve}), \mixed{} (a
+single intensity-parameterized \code{propose}), and \improve{} (three operators --- \code{generate\_config},
+\code{improve}, and \code{perturb} --- driving a grader-run basin-hopping search; this last is the paper's
+\emph{ImprovEvolve} method).
+This is the \textbf{v2} re-run. Its one methodological change over v1 removes the v1 confound: all three arms
+are now seeded with a single \emph{trivial identity} program that returns the Cohn warm start unchanged, so
+every seed scores \code{fitness}$=0.000$ \emph{exactly} on every configuration. Every run therefore starts
+from a provably identical, exactly-zero point, and \code{final\_fitness} \emph{is} the pure search
+contribution --- there is no start gap left to decompose.
+Each arm was run five times on the spherical-codes panel (fourteen $(d,N)$ configurations, warm-started from
+the Cohn best-known codes), for fifteen independent runs. On the preregistered primary metric, \improve{}
+attains the best end-to-end final fitness (mean $0.120$ vs.\ $0.041$ \basic{} and $0.029$ \mixed{}) and the
+best rank in \emph{every} replica. The omnibus is now \emph{significant} (Kruskal--Wallis $p=0.034$);
+\improve{} beats \mixed{} after Holm correction ($p=0.048$, Cliff's $\delta=-0.92$), while the
+\improve{}-vs-\basic{} gap is a \emph{large} effect ($\delta=-0.76$) that does not clear Holm at $n=5$.
+Physical coherence converges to $\mu\!\approx\!0.481$ regardless of interface, so the interface changes search
+\emph{yield}, not the coherence ceiling. \improve{} pays for its yield with the \emph{highest} invalid
+fraction ($0.280$; KW $p=0.002$) --- an interface-intrinsic explore-cost. We report every axis with effect
+sizes leading and the underpowering stated plainly.
+\end{abstract}
+
+\section{Problem setup: spherical codes under a warm-start grader}
+\label{sec:setup}
+
+\paragraph{Objective.} A spherical code places $N$ unit vectors $X=\{x_1,\dots,x_N\}\subset\mathbb{R}^d$
+so as to minimize the \emph{coherence}
+\[
+  \mu(X) \;=\; \max_{i<j}\, \langle x_i, x_j\rangle \qquad (\text{lower is better}),
+\]
+the largest pairwise inner product. This is the classic packing-on-the-sphere problem; small $\mu$ means
+the points are spread as far apart as possible. The submitted program must be fully general: it works for
+any $N\ge 2$ and any $d\ge 2$, with no branches tied to a specific $(d,N)$.
+
+\paragraph{Warm-start regime.} The grader \emph{never cold-starts}. For each configuration it seeds the
+search with a strong best-known code and measures how much the submitted program lowers $\mu$ below that
+baseline. Acceptance is monotone: a returned configuration is kept only if it strictly lowers $\mu$; ties
+are accepted, regressions discarded, and the grader retains the best configuration any completed call
+returns. The baseline is Cohn's table of best-known codes; on this panel $\mu_{\mathrm{Cohn}}\ge 0.306$, so
+beating it is the hard part of the benchmark and consumes most of a run. Hard feasibility constraints:
+exact output shape $(N,d)$, unit rows to $\le\!10^{-12}$ (float64 required), no NaN/Inf; the evaluator
+independently re-validates every candidate.
+
+\paragraph{The development panel.} Fitness is aggregated over \textbf{fourteen} development
+$(d,N)$ configurations spanning several dimensions and point counts (up to the largest Cohn $d{=}16$
+entries, e.g.\ $(16,296)$). Because the aggregation and baseline-normalization are already inside the
+metric, no cross-configuration band-normalization is needed when comparing arms.
+
+\paragraph{The fitness metric.} The preregistered primary metric is
+\begin{quote}
+\code{fitness} $=$ the mean \emph{signed} relative improvement over the Cohn warm-start across the
+fourteen configurations, in percent (higher is better).
+\end{quote}
+Two design choices matter. (i) It is \emph{signed}, not floored: the published campaign metric
+(\code{gain\_floored}) clamps per-configuration improvement at zero, which makes every not-yet-winning arm
+read exactly $0.0$ and turns the search surface flat; scoring \code{fitness} signed keeps resolving below
+the baseline so the search has a gradient the whole way up. (ii) It is read off the \emph{best validated
+proposal} $\mu$, not the accepted incumbent (which, being seeded at Cohn and promoted strictly-better, can
+never be worse than baseline). Bounds are the attainable range: $\mu\le 1$ and $\mu_{\mathrm{Cohn}}\ge0.306$
+give a worst attainable mean of $-118.1$ (a program that validates nothing anywhere), an upper bound of
+$+1.0$, and an invalid sentinel of $-200.0$ sitting strictly below the worst real score. On this scale a
+\code{fitness} of $0.120$ means a mean improvement of about $0.12\%$ over an already near-optimal baseline.
+
+\section{The three interface arms}
+\label{sec:arms}
+
+The arms differ \emph{only} in the interface the LLM implements and, correspondingly, in how much of the
+outer search loop the grader owns versus the program owns. Nothing else --- task, grader, metric, model,
+budget, seed --- changes.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{2.4cm} p{4.1cm} p{7.4cm}@{}}
+\toprule
+\textbf{Arm (label)} & \textbf{Class \& signature} & \textbf{Grader orchestration} \\
+\midrule
+\basic{} \newline (\code{basic}) &
+\code{Solver.solve(points, seed)} --- one method, no intensity argument &
+The grader is a dumb repeated-caller: it calls \code{solve} until the wall-clock budget is spent and keeps
+the best. \emph{The program owns the entire search loop} --- any escape from a local optimum must happen
+inside \code{solve}; state on \code{self} persists across calls. \\
+\addlinespace
+\mixed{} \newline (\code{mixed}) &
+\code{Proposer.propose(input\_config, intensity, seed)} --- one intensity-parameterized method &
+The grader owns the intensity schedule: \code{propose(intensity=0)}, then $R$ rounds of $B$ steps of
+\code{propose(intensity)} on a geometric high-to-low schedule. \emph{The LLM supplies one unified operator}
+that internally decides how to perturb and locally optimize given the intensity. \\
+\addlinespace
+\improve{} \newline (\code{improve}) &
+\code{Improver} with \code{improve(points, seed)} \emph{and} \code{perturb(points, intensity, seed)} (plus
+an interface-only \code{generate\_config}) --- three operators &
+The grader owns the outer basin-hopping loop: \code{improve} once, then $R$ rounds of $B$ steps of
+\code{perturb}$\rightarrow$\code{improve} with a geometric high-to-low intensity schedule. \emph{The LLM
+supplies three distinct primitives}; the grader combines them by basin-hopping. \emph{This is the paper's
+ImprovEvolve method.} \\
+\bottomrule
+\end{tabular}
+\caption{The single manipulated factor. \basic{} folds perturbation and refinement into one opaque
+\code{solve}; \mixed{} unifies them into one operator parameterized by a grader-driven intensity;
+\improve{} exposes them as separate \code{improve}/\code{perturb} operators the grader drives in a
+basin-hopping loop (the paper's ImprovEvolve). Every arm's \emph{evolved champion} runs its own internal
+optimizer, so all three make dozens of internal proposals (Sec.~\ref{sec:secondary}) --- \basic{} is
+\emph{not} one-shot. The \emph{seed} is now a shared trivial identity program (Sec.~\ref{sec:confound}).}
+\end{table}
+
+\section{Design and preregistration}
+\label{sec:design}
+
+Three arms $\times$ five complete replicas $=$ fifteen runs, all complete. Everything except the interface
+was matched, \emph{including the seed program} (Sec.~\ref{sec:confound}). The \textbf{sole preregistered
+primary response is \code{final\_fitness}}, the champion (max-fitness) program's fitness --- i.e.\ the
+end-to-end interface output. Every other axis is explicitly secondary, exploratory, descriptive, or a
+consistency check.
+
+Nothing was seeded for the RNG: replicate variance is LLM sampling at temperature $0.6$ plus the unseeded
+evolution RNG, \emph{independent across all fifteen runs}; replica labels correspond to launch windows only,
+not to a controlled random-number pairing. The primary inference is therefore \emph{unblocked}
+(Kruskal--Wallis and unpaired Mann--Whitney). Friedman, within-replica average ranks, Wilcoxon, and the
+slope plot are reported as \emph{corroborative blocked views}, not as evidence of true pairing.
+
+\paragraph{Power.} With $n=5$ per arm the smallest possible two-sided Mann--Whitney $p$ is
+$2/\binom{10}{5}=2/252\approx 0.0079$: even a \emph{perfect} separation barely clears $0.05$ before
+correction. The design is underpowered by construction. Consequently \textbf{effect sizes lead the
+interpretation}, and a large effect with a non-significant $p$-value is the expected signature of a
+real-but-underpowered effect --- neither ``proven'' nor ``no difference.''
+
+\section{Data handling and integrity}
+\label{sec:data}
+
+The analysis script imports the validated data layer (\code{discover}, \code{load\_run}, \code{Run},
+\code{Program}) from \code{eval\_experiment\_a.py} and \emph{never re-parses the storage JSON}. Three rules
+are enforced there and asserted here:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{Program index is \code{iteration}} --- the engine's canonical, unique, contiguous
+$0..N$ counter (the single seed is at $0$). \code{created\_at} disagrees in dozens of places (async
+out-of-order persistence) and \code{atomic\_counter} is non-monotone; trajectories are ordered and aligned
+on \code{iteration} \emph{only}.
+\item \textbf{Ungraded programs are dropped by missing \code{metrics.fitness}}, not by state --- some
+\code{running} programs already carry a fitness, some don't; presence of fitness is the filter.
+\item \textbf{Cross-check.} Every per-run scalar the script computes is asserted equal, field-for-field, to
+an independently produced reference (\code{results/per\_run.json}): \textbf{15 rows $\times$ 16 fields,
+exact match}. The script fails loudly on any mismatch, so every number below is computed from the real run
+data.
+\end{itemize}
+
+Validated discovery retained exactly the latest five directories per arm with \emph{no} pre-experiment
+leftover. Graded-program counts per run were $\approx\!495$ everywhere (\basic{}: 497/494/494/494/497;
+\mixed{}: 494/494/495/496/495; \improve{}: 496/493/495/493/495), confirming equal effective budgets. The
+whole pipeline is deterministic (bootstrap RNG seed $20260715$, $10{,}000$ resamples); an independent re-run
+reproduces \code{stats\_full.json} byte-for-byte.
+
+\section{Primary results: final fitness}
+\label{sec:primary}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+Arm & $n$ & mean & SD & median & IQR & min & max & bootstrap 95\% CI (mean) \\
+\midrule
+\basic{}   & 5 & 0.041 & 0.031 & 0.052 & 0.052 & 0.000 & 0.069 & $[0.017,\ 0.065]$ \\
+\mixed{}   & 5 & 0.029 & 0.033 & 0.020 & 0.005 & 0.000 & 0.086 & $[0.008,\ 0.059]$ \\
+\improve{} & 5 & \textbf{0.120} & 0.064 & 0.117 & 0.057 & 0.022 & 0.184 & $[0.069,\ 0.166]$ \\
+\bottomrule
+\end{tabular}
+\caption{Primary axis \code{final\_fitness}. Average within-replica rank (1$=$best):
+\basic{} $2.40$, \mixed{} $2.60$, \improve{} $\mathbf{1.00}$ --- \improve{} is rank-1 in \emph{every}
+replica.}
+\end{table}
+
+\noindent\textbf{Omnibus.} Kruskal--Wallis (unblocked, primary) $H=6.74$, $p=0.0344$ ---
+\emph{significant}. Friedman (blocked corroboration) $\chi^2=7.60$, $p=0.0224$. Welch ANOVA
+(parametric robustness) $F=3.82$, $p=0.0713$ (agrees in direction; near the boundary at $n=5$).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l r r r c r r r@{}}
+\toprule
+Pair (first $-$ second) & MW $U$ & raw $p$ & Holm $p$ & Cliff's $\delta$ (mag.) & rank-bis. & Wilcoxon Holm $p$ & Welch-$t$ $p$ \\
+\midrule
+\basic{} $-$ \mixed{}   & 14.0 & 0.8413 & 0.8413 & $+0.12$ (negligible) & $+0.12$ & 0.8125 & 0.5626 \\
+\basic{} $-$ \improve{} &  3.0 & 0.0556 & 0.1111 & $-0.76$ (large) & $-0.76$ & 0.1875 & 0.0475 \\
+\mixed{} $-$ \improve{} &  1.0 & \textbf{0.0159} & \textbf{0.0476} & $-0.92$ (large) & $-0.92$ & 0.1875 & 0.0288 \\
+\bottomrule
+\end{tabular}
+\caption{Pairwise comparisons on \code{final\_fitness}, Holm-corrected within the axis. Negative Cliff's
+$\delta$ favors the \emph{second} arm. \improve{} is favored over both others by a large effect;
+\mixed{}$-$\improve{} survives Holm correction ($p=0.048$), \basic{}$-$\improve{} does not ($p=0.111$) at
+$n=5$.}
+\end{table}
+
+\paragraph{Honest verdict.} \improve{} has the best observed end-to-end mean ($0.120$ vs.\ $0.041$ and
+$0.029$) and is rank-1 in every replica, with \emph{large} effect sizes against both other arms. The omnibus
+is significant ($p=0.034$) and the \improve{}-vs-\mixed{} pair survives Holm correction ($p=0.048$); the
+\improve{}-vs-\basic{} gap is large ($\delta=-0.76$) but does not clear Holm at $n=5$. \textbf{The evidence
+supports \improve{} being the best interface; at $n=5$ it is not yet conclusively separated from \basic{}.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{exp_a_final_and_delta.png}
+\caption{Left: per-run \code{final\_fitness} with mean $\pm$ 95\% CI; all seed markers sit at exactly $0$.
+Right: the $\delta = \code{final}-\text{seed}$ axis, which is \emph{identical} to final because every seed
+scores $0$ (Sec.~\ref{sec:confound}).}
+\end{figure}
+
+\section{Seed confound eliminated by construction}
+\label{sec:confound}
+
+In v1 the three interfaces shipped \emph{different} warm-start seeds (\basic{}~$\approx0.057$ vs.\
+\mixed{}/\improve{}~$\approx0.15$), which confounded the interface effect with seed quality and forced a
+$\delta = \code{final}-\text{best-seed}$ decomposition to recover the search contribution. \textbf{v2 removes
+the confound at the source.} All three arms are seeded with one trivial identity program that returns the
+Cohn warm start unchanged, so every seed scores \code{fitness}$=0.000$ exactly on every configuration
+(smoke-verified to full float64 precision, $\mu_{\text{proposed}}=\mu_{\mathrm{Cohn}}$ for all three arms).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Arm & mean best seed & mean final & mean $\delta$ & $\delta$ avg.\ rank \\
+\midrule
+\basic{}   & 0.000 & 0.041 & 0.041 & 2.40 \\
+\mixed{}   & 0.000 & 0.029 & 0.029 & 2.60 \\
+\improve{} & 0.000 & 0.120 & 0.120 & 1.00 \\
+\bottomrule
+\end{tabular}
+\caption{Consistency check, not a decomposition. Every mean best seed is $0.000$, so $\delta \equiv
+\code{final}$ column-for-column and the $\delta$ omnibus (KW $p=0.0344$) equals the primary. There is no
+start gap to subtract: \improve{}'s end-to-end lead is \emph{entirely} a search-quality difference.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{exp_a_seed_vs_final.png}
+\caption{Best seed vs.\ final per run, colored by arm, against the $y=x$ line. All fifteen runs sit on the
+$\text{seed}=0$ axis; vertical height is exactly the search contribution. \improve{} climbs highest from the
+same zero start.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{exp_a_effect_sizes.png}
+\caption{Cliff's $\delta$ forest with bootstrap 95\% CIs on \code{final\_fitness}: \improve{} is favored over
+\mixed{} ($-0.92$) and \basic{} ($-0.76$) by large effects; the \mixed{}$-$\improve{} CI clears the
+negligible band. The $\delta$ panel is identical (zero seeds).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{exp_a_paired_slope.png}
+\caption{Within-replica slope view (blocked corroboration only --- replicas are \emph{not} RNG-paired). One
+line per replica connects the three arms; \improve{} is the top arm in every replica.}
+\end{figure}
+
+\section{Trajectory analysis}
+\label{sec:trajectory}
+
+Best-so-far curves are held as step functions on integer \code{iteration}, truncated to the common maximum
+($492$), integrated, and divided by that maximum. Because every seed is $0.000$, the $\delta$-trajectory
+\emph{coincides} with the raw trajectory; the two AUC columns below are identical.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Arm & raw normalized AUC & raw KW $p$ & $\delta$-AUC & $\delta$-AUC KW $p$ \\
+\midrule
+\basic{}   & 0.016 & \multirow{3}{*}{0.1023} & 0.016 & \multirow{3}{*}{0.1023} \\
+\mixed{}   & 0.006 &                          & 0.006 & \\
+\improve{} & 0.058 &                          & 0.058 & \\
+\bottomrule
+\end{tabular}
+\caption{Trajectory AUC. \improve{} dominates the whole run, not just the endpoint, but the AUC omnibus is
+\emph{not} significant ($p=0.102$) and is not promoted over the primary axis.}
+\end{table}
+
+Iterations-to-threshold report the reached-run median with (reached\,/\,5); unreached runs are censored,
+never imputed.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+Arm & $\tau=0.15$ & $\tau=0.20$ & $\tau=0.25$ \\
+\midrule
+\basic{}   & NA (0/5)  & NA (0/5) & NA (0/5) \\
+\mixed{}   & NA (0/5)  & NA (0/5) & NA (0/5) \\
+\improve{} & \textbf{381 (2/5)} & NA (0/5) & NA (0/5) \\
+\bottomrule
+\end{tabular}
+\caption{First iteration at which best-so-far $\ge\tau$. From the identical zero start these thresholds are
+far harder than in v1 (where high seeds crossed $0.15$ immediately). \improve{} is the only arm any of whose
+runs reach $0.15$ (2 of 5); no arm reaches $0.20$.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{exp_a_trajectory.png}
+\caption{Best-so-far (mean $\pm$ 95\% CI band over five replicas). With zero seeds the raw and $\delta$
+panels are the same curve; \improve{} separates from the other two arms partway through the run and holds the
+lead to the budget.}
+\end{figure}
+
+\section{Secondary and descriptive axes}
+\label{sec:secondary}
+
+This is an exploratory family; no favorable secondary $p$-value is promoted to the headline. Full
+nonparametric, blocked, parametric, normality, Holm-adjusted, and effect-size results for every axis are in
+\code{stats\_full.json}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+Axis (arm means) & \basic{} & \mixed{} & \improve{} \\
+\midrule
+\code{gain\_floored} (published metric)      & 0.041 & 0.029 & 0.121 \\
+champion \code{mean\_mu} (coherence reached)  & 0.481231 & 0.481288 & 0.480857 \\
+best-proposal \code{mean\_mu\_proposed}       & 0.481231 & 0.481288 & 0.480858 \\
+invalid fraction                              & 0.122 & 0.082 & \textbf{0.280} \\
+mean valid rate                               & 0.577 & 0.634 & 0.447 \\
+configs improved (of 14)                      & 7.0 & 5.2 & 10.6 \\
+configs dead (of 14)                          & 0.0 & 0.0 & 0.0 \\
+champion proposals (summed over 14)           & 73.4 & 74.2 & 76.8 \\
+champion accepted (summed over 14)            & 49.4 & 15.2 & 24.4 \\
+\bottomrule
+\end{tabular}
+\caption{Secondary axes. Accepted-incumbent and best-proposal $\mu$ converge to $\approx0.481$ in every
+arm: the interface changes search \emph{yield} and \emph{validity}, \emph{not} the physical-coherence
+ceiling reached.}
+\end{table}
+
+\paragraph{The explore-cost of \improve{}.} Validity is the one secondary axis that separates significantly
+(invalid fraction KW $p=0.002$; mean valid rate KW $p=0.018$): \improve{} is the \emph{highest}-invalid arm
+($0.280$ vs.\ $0.122$ \basic{} and $0.082$ \mixed{}). Its \code{perturb}/basin-hopping loop explores harder
+and emits more degenerate candidate configurations --- an interface-intrinsic explore-cost that co-occurs
+with, and does not prevent, its higher final fitness. \textbf{This reverses v1}, where \improve{} was the
+\emph{lowest}-invalid arm; under equal zero seeds the exploration cost is no longer masked by a high
+seed head-start.
+
+\paragraph{``DirectEvolve is one-shot'' is false.} Proposal and acceptance counts are non-zero for every
+arm --- even \basic{} champions made $73.4$ proposals on average --- because the \emph{evolved} programs run
+internal optimization loops regardless of interface. (The shared \emph{seed} is a trivial identity program;
+these counts describe the evolved champions.) These counts are descriptive only and are never used as an arm
+contrast.
+
+\section{Reviewer anticipation}
+\label{sec:reviewer}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{5.3cm} p{9.4cm}@{}}
+\toprule
+\textbf{Likely attack} & \textbf{Honest response or concession} \\
+\midrule
+$n=5$ is underpowered. & Agreed. Exact MW resolution is coarse ($p_{\min}\approx0.0079$); the omnibus is
+significant and \improve{}$-$\mixed{} clears Holm, but separating \improve{} from \basic{} needs more
+replicas. \\
+\addlinespace
+Arms start from unequal seeds. & \textbf{Not in v2.} All three arms use one trivial identity seed scoring
+$0.000$ exactly (Sec.~\ref{sec:confound}), so the v1 seed-start confound is eliminated by construction and
+\code{final\_fitness} is the pure search contribution. \\
+\addlinespace
+Wall-clock--graded fitness moves with machine load. & The grader and budget were identical, reducing
+systematic bias, but uncontrolled shared-machine load can add noise or interact with launch timing. This
+batch ran two concurrent runs; a monitored batch-1 probe showed no startup-ceiling breaches. No per-worker
+load telemetry was recorded; this remains an open limitation. \\
+\addlinespace
+Many axes invite cherry-picking. & \code{final\_fitness} is the sole primary. Holm covers the three pairs
+within every axis; all other axes are labeled exploratory and none is promoted for reaching significance. \\
+\addlinespace
+Bootstrap CIs are fragile at $n=5$. & Agreed --- at most $5^5=3125$ distinct resamples; CIs are indicative,
+not exact. Raw points, SD, median, IQR, range, ranks, and effect sizes are all shown alongside. \\
+\addlinespace
+This is one benchmark. & Agreed. Fourteen configurations broaden within-task coverage but are already
+aggregated; they do not establish cross-domain generality. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations}
+\label{sec:limitations}
+
+Five independent runs per arm; no controlled RNG pairing; a single task family; and possible wall-clock/load
+noise with only a monitored batch-1 probe, not per-worker telemetry. Exact tests have low resolution,
+Shapiro checks are weak, Welch checks are unstable, and bootstrap intervals have small discrete support at
+$n=5$. Hard thresholds censor some runs (censoring is shown, never imputed). A definitive claim would
+require more independent replicas, controlled-load grading, and additional benchmark families. The seed-start
+confound that limited v1 is \emph{not} a limitation here: it is removed by construction.
+
+\section{Honest conclusion}
+\label{sec:conclusion}
+
+From an identical zero start, \improve{} delivers the best observed end-to-end final fitness (mean $0.120$
+vs.\ $0.041$ \basic{} and $0.029$ \mixed{}) and is rank-1 in every replica. Because all seeds score $0.000$,
+this lead is \emph{purely} a search-quality difference --- there is no start gap to explain it away. The
+omnibus is significant (KW $p=0.034$) and \improve{} beats \mixed{} after Holm correction ($p=0.048$,
+$\delta=-0.92$); the \improve{}-vs-\basic{} gap is a large effect ($\delta=-0.76$) that does not clear Holm
+at $n=5$. Physical coherence converges near $\mu\approx0.481$ for all arms, so the interface governs search
+yield and validity, not the physical ceiling reached. \textbf{With the v1 seed confound removed, the v2
+result is stronger than v1's: the paper's ImprovEvolve interface is significantly best on the primary
+omnibus, with the one within-family caveat that its edge over DirectEvolve is not yet resolved at this
+sample size.}
+
+\appendix
+
+\section{Verbatim task descriptions --- the three interfaces as shown to the LLM}
+\label{app:tasks}
+
+The arms differ in \emph{nothing but this prompt} (and now a shared trivial seed). Each block below is the
+exact \code{task\_description.txt} handed to the LLM for that arm, reproduced verbatim --- including the
+\textsc{required class} signature and the grader's per-configuration loop, which \emph{are} the whole
+manipulation. In one line: \basic{} evolves a monolithic \code{Solver.solve(points, seed)} (no intensity,
+no separate perturb --- the program owns the entire loop); \mixed{} evolves a single
+intensity-parameterized \code{Proposer.propose(input\_config, intensity, seed)}; and \improve{} evolves a
+three-operator \code{Improver} (\code{generate\_config}, \code{improve(points, seed)},
+\code{perturb(points, intensity, seed)}) that the grader drives in an \code{improve}, then
+\code{perturb}$\rightarrow$\code{improve} basin-hopping loop. \improve{} is the paper's \emph{ImprovEvolve}
+method; \basic{} is the AlphaEvolve-style monolithic baseline.
+
+\subsection*{\basic{} (DirectEvolve) --- \code{problems/spherical\_basic/task\_description.txt}}
+\lstinputlisting{task_descriptions/spherical_basic.txt}
+
+\subsection*{\mixed{} (UnifiedEvolve) --- \code{problems/spherical\_mixed/task\_description.txt}}
+\lstinputlisting{task_descriptions/spherical_mixed.txt}
+
+\subsection*{\improve{} (ImprovEvolve) --- \code{problems/spherical\_improve/task\_description.txt}}
+\lstinputlisting{task_descriptions/spherical_improve.txt}
+
+\section{Raw per-run final fitness}
+\label{app:raw}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Arm & replica 1 & replica 2 & replica 3 & replica 4 & replica 5 \\
+\midrule
+\basic{}   & 0.051513 & 0.068343 & 0.068832 & 0.015870 & 0.000082 \\
+\mixed{}   & 0.015803 & 0.020856 & 0.000167 & 0.020167 & 0.085989 \\
+\improve{} & 0.111240 & 0.184409 & 0.116586 & 0.021584 & 0.167892 \\
+\bottomrule
+\end{tabular}
+\caption{Champion \code{final\_fitness} per run (replica index $=$ launch window, not an RNG pairing). Every
+seed fitness is $0.000000$; $\delta$ and all sixteen validated per-run scalars are in
+\code{results/per\_run.json}.}
+\end{table}
+
+\section{Out-of-scope probe: the \texorpdfstring{$N{=}8192$}{N=8192} scaling ceiling}
+\label{app:largen}
+
+Separately from the ablation, a gen-11 \improve{} champion was driven far outside the Cohn panel, on
+$N=8192$ unit vectors in $\mathbb{R}^{16}$ (a $\approx100\times$ larger point count than the largest Cohn
+$d{=}16$ entry), to test whether the evolved improver transfers. Over $\approx14.8$\,h and nine full-scale
+$O(N^2)$ improver calls it moved coherence by only $\Delta\mu=0.000428$ ($0.071\%$) off the greedy
+max--min start, and sits $\approx0.044$ ($7.8$ band-points) \emph{worse} than the extrapolated Cohn target.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l r r@{}}
+\toprule
+Quantity & $\mu$ & position in band \\
+\midrule
+floor (cap-packing, unattainable) & 0.206991 & 0\% \\
+greedy max--min warm start        & 0.604836 & 69.8\% \\
+\textbf{champion best (call 7)}   & \textbf{0.604408} & 69.7\% \\
+extrapolated Cohn target          & $\approx$0.560 & 61.9\% \\
+free (Shannon--Wyner)             & 0.776850 & 100\% \\
+\bottomrule
+\end{tabular}
+\caption{At $N{=}8192,\,d{=}16$ the greedy packing is very nearly a fixed point of the champion improver:
+the $O(N^2)$ local move is too weak to escape the greedy basin at this scale. This is a recorded
+\emph{negative} result --- closing the gap there would need a structurally different construction
+(group-orbit / lattice-shell / large-scale Riesz-energy or Riemannian optimization), not more sweeps of the
+local improver. Full record: \code{ImprovEvolve/large\_n/FINDING\_n8192\_ceiling.md}.}
+\end{table}
+
+\vfill
+\noindent\footnotesize All tables are generated from \code{results/stats\_full.json}; all figures from
+\code{results/exp\_a\_*.png}. The analysis is deterministic (bootstrap RNG seed $20260715$, $10{,}000$
+resamples) and cross-checked field-for-field against \code{results/per\_run.json}
+($15$ rows $\times$ $16$ fields, exact match).
+
+\end{document}

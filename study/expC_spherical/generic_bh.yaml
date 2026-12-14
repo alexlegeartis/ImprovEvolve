@@ -1,0 +1,11 @@
+# Generic-BH tunables (runbook Task 08). Selected by dev14-only calibration
+# (calibrate_generic_bh.py) and frozen here before any held-out grading.
+# step_scale is the geodesic angle in radians at controller intensity 1.0; the
+# controller's ladder spans intensities 1.0 -> 1e-4.
+# FROZEN 2026-07-18: kick_large won the 8-variant grid (fitness 0.1777 vs
+# default 0.0881, 12/14 configs improved; results/calibrate_generic_bh.jsonl).
+step_scale: 1.0
+beta_start: 100.0
+beta_growth: 5.0
+beta_stages: 5
+maxiter_per_stage: 150

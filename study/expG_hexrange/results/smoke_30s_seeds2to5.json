@@ -1,0 +1,154 @@
+[
+  {
+    "arm": "improve",
+    "seed_file": "gemini2.py",
+    "seconds_per_n": 30.0,
+    "wall_s": 164.3,
+    "metrics": {
+      "fitness_11": -3.927797547325891,
+      "fitness_12": -3.9449349353500094,
+      "fitness_15": -4.47080621858846,
+      "fitness_17": -4.622814270160784,
+      "fitness_23": -5.50395432331254,
+      "fitness": -1.1492576608460805,
+      "is_valid": 1,
+      "n_valid": 5,
+      "proposals": 504,
+      "accepted": 62,
+      "valid_rate": 0.9900793650793651
+    }
+  },
+  {
+    "arm": "improve",
+    "seed_file": "gemini3.py",
+    "seconds_per_n": 30.0,
+    "wall_s": 162.1,
+    "metrics": {
+      "fitness_11": -4.13216931901139,
+      "fitness_12": -4.190919807771217,
+      "fitness_15": -5.002488140996834,
+      "fitness_17": -4.8407208436500975,
+      "fitness_23": -5.667083967998681,
+      "fitness": -1.2206126198803642,
+      "is_valid": 1,
+      "n_valid": 5,
+      "proposals": 1738,
+      "accepted": 247,
+      "valid_rate": 0.9930955120828538
+    }
+  },
+  {
+    "arm": "improve",
+    "seed_file": "gemini4.py",
+    "seconds_per_n": 30.0,
+    "wall_s": 172.8,
+    "metrics": {
+      "fitness_11": -3.9357465658634316,
+      "fitness_12": -3.949847626087528,
+      "fitness_15": -4.467148465376816,
+      "fitness_17": -4.628816130198035,
+      "fitness_23": -5.497550693561885,
+      "fitness": -1.1498558366219218,
+      "is_valid": 1,
+      "n_valid": 5,
+      "proposals": 685,
+      "accepted": 101,
+      "valid_rate": 0.9927007299270073
+    }
+  },
+  {
+    "arm": "improve",
+    "seed_file": "gemini5.py",
+    "seconds_per_n": 30.0,
+    "wall_s": 177.7,
+    "metrics": {
+      "fitness_11": -5.090864617795167,
+      "fitness_12": -5.125272312387017,
+      "fitness_15": -5.224648708788616,
+      "fitness_17": -5.252961133442621,
+      "fitness_23": -7.00189645714708,
+      "fitness": -1.4195034310715469,
+      "is_valid": 1,
+      "n_valid": 5,
+      "proposals": 595,
+      "accepted": 20,
+      "valid_rate": 0.9915966386554622
+    }
+  },
+  {
+    "arm": "basic",
+    "seed_file": "gemini2_direct.py",
+    "seconds_per_n": 30.0,
+    "wall_s": 206.6,
+    "metrics": {
+      "fitness_11": -3.943471133503248,
+      "fitness_12": -3.9449378452378245,
+      "fitness_15": -4.622830580564735,
+      "fitness_17": -4.623600296273345,
+      "fitness_23": -5.496653556835375,
+      "fitness": -1.157787150810499,
+      "is_valid": 1,
+      "n_valid": 5,
+      "proposals": 9,
+      "accepted": 7,
+      "valid_rate": 0.8888888888888888
+    }
+  },
+  {
+    "arm": "basic",
+    "seed_file": "gemini3_direct.py",
+    "seconds_per_n": 30.0,
+    "wall_s": 189.4,
+    "metrics": {
+      "fitness_11": -4.3570781756528385,
+      "fitness_12": -4.2047736582392465,
+      "fitness_15": -5.068583577044063,
+      "fitness_17": -4.844539009508995,
+      "fitness_23": -5.89312558562308,
+      "fitness": -1.247999935644608,
+      "is_valid": 1,
+      "n_valid": 5,
+      "proposals": 22,
+      "accepted": 9,
+      "valid_rate": 1.0
+    }
+  },
+  {
+    "arm": "basic",
+    "seed_file": "gemini4_direct.py",
+    "seconds_per_n": 30.0,
+    "wall_s": 344.5,
+    "metrics": {
+      "fitness_11": -4.008901323775628,
+      "fitness_12": -4.044410988680118,
+      "fitness_15": -4.513224678409336,
+      "fitness_17": -4.747439936115921,
+      "fitness_23": -5.525831884679315,
+      "fitness": -1.1690397251820102,
+      "is_valid": 1,
+      "n_valid": 5,
+      "proposals": 8,
+      "accepted": 5,
+      "valid_rate": 0.875
+    }
+  },
+  {
+    "arm": "basic",
+    "seed_file": "gemini5_direct.py",
+    "seconds_per_n": 30.0,
+    "wall_s": 273.0,
+    "metrics": {
+      "fitness_11": -5.169069193095857,
+      "fitness_12": -5.148874055144585,
+      "fitness_15": -5.210444556190218,
+      "fitness_17": -5.211471489366782,
+      "fitness_23": -6.928638635073181,
+      "fitness": -1.4197808866483963,
+      "is_valid": 1,
+      "n_valid": 5,
+      "proposals": 7,
+      "accepted": 5,
+      "valid_rate": 0.8571428571428571
+    }
+  }
+]

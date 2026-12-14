@@ -1,0 +1,19 @@
+{
+ "verified_at": "2026-07-17T22:49:53+00:00",
+ "array_file": "437c42d89e9e06340d71b451fc961eff9e2dd5fbbe1e90eafed07a0c2d13de53.npz",
+ "resolution": 50000,
+ "sha256": "437c42d89e9e06340d71b451fc961eff9e2dd5fbbe1e90eafed07a0c2d13de53",
+ "l2_sq": 39623307.014500275,
+ "l1": 3982.525948416584,
+ "linf": 10352.832614030911,
+ "c": 0.9610210777840239,
+ "c_alt_padding": 0.9610210777840235,
+ "padding_sensitivity_abs": 4.440892098500626e-16,
+ "reduced_fft_vs_direct_abs_diff": 0.0,
+ "experiment": "expD_aci_mechanism_control",
+ "condition": "full_adapted_loop",
+ "seed": 811,
+ "units_total": 2,
+ "c_start": 0.9610210777840239,
+ "smoke": true
+}

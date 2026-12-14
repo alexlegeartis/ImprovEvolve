@@ -1,0 +1,15 @@
+{
+  "case": [
+    24,
+    555
+  ],
+  "claim": "mu*(24,555) <= 1/5 exactly; disproves conjectured optimum root(39x^2+72x-16) ~= 0.20045652821572536",
+  "construction": "272 equiangular lines at 1/5 (integer Seidel matrix, switching-class = 276 two-graph minus coherence-2 quadruple, S+5I PSD rank 23) + 11 points with strict slack",
+  "mu_numeric": 0.20000000000000195,
+  "max_norm_err": 8.881784197001252e-16,
+  "margin_11_to_lines": 0.00085441953224491,
+  "margin_11_to_11": 0.0008533439700470491,
+  "line_line_dev_from_fifth": 1.942890293094024e-15,
+  "provenance": "witness_24_555_seed7.npy (champion P* probe) -> sign-pattern idealization I+S/5 -> Procrustes embed -> 11-point polish (softmax-minimax anneal)",
+  "date": "2026-07-12"
+}
